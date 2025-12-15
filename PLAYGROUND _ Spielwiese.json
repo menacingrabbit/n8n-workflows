@@ -1,0 +1,1420 @@
+{
+  "name": "PLAYGROUND | Spielwiese",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-fast-generate-001:predict",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"instances\": [\n    {\n      \"prompt\": {{ JSON.stringify($('Start').item.json.prompt) }} \n    }\n  ],\n  \"parameters\": {\n        \"outputMimeType\": \"image/jpeg\",\n        \"sampleCount\": 1,\n        \"personGeneration\": \"ALLOW_ADULT\",\n        \"aspectRatio\": \"16:9\",\n        \"imageSize\": \"2K\"\n  }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -560,
+        -784
+      ],
+      "id": "047307cb-06f5-4cf2-98e5-e703f38da92a",
+      "name": "Generate Image (single prompt)1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "predictions",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -784
+      ],
+      "id": "21c6ebb9-fd3f-441f-9f87-440becbb2847",
+      "name": "Predictions from AI to base64 images1"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "prompt",
+              "type": "any"
+            }
+          ]
+        }
+      },
+      "id": "a118b406-81f1-48ba-8790-b6d5c80a40f6",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -768,
+        -784
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "menacingrabbit",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "prompts",
+          "mode": "list"
+        },
+        "filePath": "optional-prompts.json",
+        "asBinaryProperty": false,
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -544,
+        -544
+      ],
+      "id": "c010b361-4dcd-4fb9-bcbd-4ac069eccef9",
+      "name": "Get no-brands-prompt",
+      "webhookId": "a67b6c58-893c-4e23-98c1-296f9e5e4dce",
+      "credentials": {
+        "githubApi": {
+          "id": "vEYJE4oSdWRjUdhd",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "binaryPropertyName": "=",
+        "destinationKey": "optional-prompts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -608
+      ],
+      "id": "ac78b0c1-92dd-4077-976f-6c15af55b145",
+      "name": "Convert no-brands to JSON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        96
+      ],
+      "id": "13e9bcb5-a167-4ac4-ae0a-e6311d083656",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9fc7d520-c730-434f-a7d8-56105e70243e",
+              "name": "test",
+              "value": "={{ $json.content.base64Decode() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -224,
+        -432
+      ],
+      "id": "e86c8248-a9ba-4296-a48f-e7dd0e01fbe8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/imagen-4.0-generate-001",
+          "mode": "list",
+          "cachedResultName": "models/imagen-4.0-generate-001"
+        },
+        "prompt": "A 28-year-old asian woman stands on a large wooden sailboat in calm waters at Caribbean beach, wearing a two-piece swim wear. She performs at the dj decks standing, with the boat creating gentle waves and beach shore in the background",
+        "options": {
+          "sampleCount": 1,
+          "binaryPropertyOutput": "data"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        -1168
+      ],
+      "id": "0e73550c-8381-429a-bb99-d05c75e10e22",
+      "name": "Generate an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "caJO8aNvP9d4qI23",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "19fIguDyUHyqxzi4nz0y08abSkU8H52EF",
+          "mode": "list",
+          "cachedResultName": "Google AI Studio",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/19fIguDyUHyqxzi4nz0y08abSkU8H52EF"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        80,
+        -1168
+      ],
+      "id": "9137bda9-03bd-443b-93f7-dc81a66f6b25",
+      "name": "Upload file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "072d4522-bc8d-43c2-89ad-f80a6ae57ff0",
+              "name": "fileName",
+              "value": "=google-imagen4-{{ $now.format('yyyy-MM-dd-HHmmss') }}.{{ $json.fileExtension }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -416,
+        -1168
+      ],
+      "id": "d6c33e58-87d8-4555-8106-c7f6835efae4",
+      "name": "Set Filename of Result"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-fast-generate-001:predict",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"instances\": [\n    {\n      \"prompt\": {{ JSON.stringify($('Single Prompt').item.json.prompt) }} \n    }\n  ],\n  \"parameters\": {\n        \"outputMimeType\": \"image/jpeg\",\n        \"sampleCount\": 1,\n        \"personGeneration\": \"ALLOW_ADULT\",\n        \"aspectRatio\": \"16:9\",\n        \"imageSize\": \"2K\"\n  }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -752,
+        -992
+      ],
+      "id": "b884c007-cbf9-48f0-b0a6-17e28d7ad3a4",
+      "name": "Generate Image (single prompt)",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f62c43c2-b1b8-4150-a9c2-70d408ed28a8",
+              "name": "prompt",
+              "value": "YouTube thumbnail for a relaxing reggae music video mix: on the left side, A realistic, professional photorealistic picture taken by Canon R5 captures a smiling young woman with fair skin and striking blue eyes, adorned with intricate dreadlocks and tribal jewelry. She's standing in a tropical beachside hut with a thatched roof, surrounded by blue ocean waves and white sand. The background features wooden furniture and a relaxed, bohemian atmosphere. The woman's radiant smile and colorful accessories enhance the scene's exotic, carefree vibe. On the right side a title in reggae-inspired colors on the right side merges into a seamless picture together without a split",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1024,
+        -992
+      ],
+      "id": "906cec88-1241-480c-b7c0-f98b8fd1dbc5",
+      "name": "Single Prompt"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 100,
+        "height": 100,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 95
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -1168
+      ],
+      "id": "aa25bc60-0d0d-4d6b-9d83-4f82dc166e2a",
+      "name": "Convert to JPG1"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "=data",
+        "name": "=google-i4-{{ JSON.stringify($('Image Prompts Separation').item.json.description).substring(0,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}.png",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "19fIguDyUHyqxzi4nz0y08abSkU8H52EF",
+          "mode": "list",
+          "cachedResultName": "Google AI Studio",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/19fIguDyUHyqxzi4nz0y08abSkU8H52EF"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        976,
+        -288
+      ],
+      "id": "1ba40b5b-5808-432d-9c8a-51642833d51b",
+      "name": "Upload file2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        736,
+        -288
+      ],
+      "id": "e0f5d4f5-a4f6-4029-963a-a362e9f932a6",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $('Generate Image Prompts').item.json.output.prompts.toJsonString() }}",
+        "name": "=google-i4-prompts-{{ $now.format('yyyy-MM-dd-HHmmss') }}.txt",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "19fIguDyUHyqxzi4nz0y08abSkU8H52EF",
+          "mode": "list",
+          "cachedResultName": "Google AI Studio",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/19fIguDyUHyqxzi4nz0y08abSkU8H52EF"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        976,
+        -480
+      ],
+      "id": "3cf3f48c-25aa-4beb-b8e7-f6bc677ca1dc",
+      "name": "Create file from text1",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -480
+      ],
+      "id": "841e8a12-4118-4490-b7f6-e8f29ddec1d0",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "content": "## Backup\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 432,
+        "width": 704
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        656,
+        -512
+      ],
+      "typeVersion": 1,
+      "id": "f9ceedaf-b59b-42cf-8e3e-cabfe2b3cd11",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = [\n  {\n    contentType: $('Predictions from AI to base64 images').first().json.mimeType,\n    file: $('Predictions from AI to base64 images').first().json.bytesBase64Encoded,\n    filename: 'google-i4-'+$('Image Prompts Separation').first().json.description.substring(0,74).replace(/[^a-zA-Z0-9]+/g,'_')+'_'+$now.toFormat('yyyy-MM-dd-HHmmss')+'.png'\n  }\n];\nreturn result;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1616,
+        -912
+      ],
+      "id": "65b14b8a-8bad-4650-ab7e-3923f3e33367",
+      "name": "Create Output JSON (filename, file, ...)",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3bafd2bb-5c3c-467f-9c06-db43b838ede1",
+              "leftValue": "={{ $('Collect Options').item.json['prompts-only']}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "059ab854-d2a2-43af-a0ae-2173f3689f0c",
+              "leftValue": "={{ $('Image Prompts Separation').all().length }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1616,
+        -1088
+      ],
+      "id": "b714e399-0b6c-4363-90a0-c210fadab26c",
+      "name": "Prompt Output Only?",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data",
+        "options": {
+          "mimeType": "={{ $json.mimetype }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1088,
+        -1008
+      ],
+      "id": "04a0e9a3-84ef-4d81-b4e4-9d5e0c85af92",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        -1008
+      ],
+      "id": "c6373388-1b84-4949-bf96-e1d38b47fd66",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "71d74595-bb64-403e-9d63-0e525c350752",
+              "name": "data",
+              "value": "=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABkAGQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxyiiiv3E8wKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Z",
+              "type": "string"
+            },
+            {
+              "id": "91d5438c-879f-4e08-9bb0-b9174ed5bb7d",
+              "name": "mimetype",
+              "value": "=image/jpeg",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        -1008
+      ],
+      "id": "7bb0c5f5-f999-4c88-9702-1f3c2144ec08",
+      "name": "Set base64 data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "90ead6d1-a526-4571-8d0a-a6e482c48612",
+              "name": "data",
+              "value": "={{ $json.data.split(\",\")[1] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        -1008
+      ],
+      "id": "34a31576-9857-4625-8533-64b63ac61440",
+      "name": "extract data"
+    },
+    {
+      "parameters": {
+        "content": "## Backup\n**Double click** to edit me. [Guide](https://docs.n8n.io/workflows/sticky-notes/)",
+        "height": 432,
+        "width": 1424
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        -1152
+      ],
+      "typeVersion": 1,
+      "id": "28634e5d-9007-40cc-90e4-846835d75ea2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"overall_recommendation\": { \"type\": \"string\" },\n    \"explanation\": { \"type\": \"string\" },\n    \"enhanced_image_prompt\": { \"type\": \"string\" },\n    \"stock_rating\": { \"type\": \"number\" }\n  }\n}\n"
+      },
+      "id": "11bba03e-2ccd-46ea-a3c3-1340e9b3f6e4",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -288,
+        -48
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Instructions:\n\nSTEP 1:\nPlease evaluate the following image for use as a featured image in social media for an audience of Stock Photo Agencies. Focus on correct spelling, aesthetics, and overall alignment with the audience’s interests and expectations. Also, evaluate and analyze, if the image content:\n- fits to the prompt\n- fits minimum quality (focus, alignment, lighting conditions) in respect to the given prompt\n- if contains humans: follows aestetics, proportions, no distortions, no extra limbs, no malformations, accurate hands.\n\nOriginal Image Prompt:\n\"A retro 8-bit pixel art depiction of an athletic woman in green, standing frontally with a pixelated smile, distinct blocky forms against a simplified green pixel background, classic video game style.\"\n\n\nRequired Output Format (JSON):\n{\n  \"overall_recommendation\": \"ENUM: 'Use as is', 'Use with modifications', or 'Reject'\",\n  \"explanation\": \"String: Concise explanation for the overall recommendation, highlighting key reasons and observations.\",\n  \"enhanced_image_prompt\": \"String: Enhanced version of the original prompt for ideal rendering.\",\n  \"stock_rating\": \"Number: Evaluated Number for Stock Agency Potential\"\n}\n\nSTEP 2:\n\nPlease provide:\n1. **overall_recommendation** based on whether the image meets the standards for the target audience and is ready for use.\n2. **explanation** detailing your rationale in a concise way, referencing aesthetic elements, spelling/grammar considerations in any text, and overall visual appeal.\n3. **enhanced_image_prompt** that refines the original prompt to ensure perfect alignment with the audience and the desired outcome.\n4. **stock_rating** that is an evaluated number (10..0) with 10 (high potential) to 0 (not usable) showing suitability for stock agencies due to your evaluation in STEP 1.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are a specialized AI system tasked with evaluating and enhancing images and image prompts for an intended audience."
+            },
+            {
+              "type": "HumanMessagePromptTemplate",
+              "messageType": "imageBinary"
+            }
+          ]
+        }
+      },
+      "id": "4d7d4a5f-4f10-4761-a56e-6cea05f44297",
+      "name": "Image Reviewer",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -528,
+        -272
+      ],
+      "typeVersion": 1.4
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "https://drive.google.com/file/d/17WaqCnXOLbyiiiLCm3C6Ln_IfgFwbYiX/view?usp=sharing",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -768,
+        -272
+      ],
+      "id": "1372463e-ed17-4fef-b95b-ff29d36599d1",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -48
+      ],
+      "id": "40124996-17b3-42bf-8bd6-b76e537ece2c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app4vYDqZjDbzSP97",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljAmoKCBGy1Wrwv",
+          "mode": "list",
+          "cachedResultName": "Prompts",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tbljAmoKCBGy1Wrwv"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "=\"My niji code is amazing\"",
+            "Created At": "={{ $now }}",
+            "Status": "In Arbeit",
+            "Assets": "={{  [\n            {\n                \"url\": \"https://thumbs.dreamstime.com/z/christmas-yellow-brown-balls-blurred-background-showcasing-mocha-mousse-color-copy-space-349195030.jpg?ct=jpeg, https://thumbs.dreamstime.com/z/tapas-crusty-bread-selection-spanish-served-sliced-baguette-280227912.jpg?ct=jpeg\",\n                \"filename\": null\n            },\n{\"url\":\"https://thumbs.dreamstime.com/z/tapas-crusty-bread-selection-spanish-served-sliced-baguette-280227912.jpg?ct=jpeg\", \"filename\":null}\n        ] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Zu erledigen",
+                  "value": "Zu erledigen"
+                },
+                {
+                  "name": "In Arbeit",
+                  "value": "In Arbeit"
+                },
+                {
+                  "name": "Erledigt",
+                  "value": "Erledigt"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        256,
+        -160
+      ],
+      "id": "f9bf897a-b66b-4e6a-b5dc-5d20cdd2c15c",
+      "name": "Create a new Prompt Record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1328,
+        -688
+      ],
+      "id": "a991960e-0a8f-4b50-acce-226b01e67a7b",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1328,
+        -512
+      ],
+      "id": "1baaf973-7672-4fa6-b753-1c18e745bd9c",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "ai-stock-assets",
+        "fileName": "my-testfile.txt",
+        "binaryPropertyName": "File",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        -1008,
+        -304
+      ],
+      "id": "3923cf18-d9a5-4981-b496-e1843afafb08",
+      "name": "Upload a file",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Upload",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "File",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Submit"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -1264,
+        -304
+      ],
+      "id": "fe2dff89-3acb-4b2d-a506-136990afc4cc",
+      "name": "On form submission",
+      "webhookId": "7c32f10f-ffee-4ada-ba5e-45769c80e095"
+    },
+    {
+      "parameters": {
+        "url": "https://api.replicate.com/v1/predictions/4ed01a47f1rma0ctsk0t96yrrr",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        -368
+      ],
+      "id": "8cc667c0-8672-4855-a7c5-077ed0803b62",
+      "name": "Generate Image ImagineArt 1.",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "formTitle": "Test",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "File",
+              "fieldType": "file",
+              "multipleFiles": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -1264,
+        -16
+      ],
+      "id": "93aecc0d-7502-4669-aee8-1b60e6a4341c",
+      "name": "On form submission1",
+      "webhookId": "b01f31ac-ee46-497c-9e81-286efefe6d02"
+    },
+    {
+      "parameters": {
+        "operation": "information",
+        "dataPropertyName": "File"
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        -1056,
+        -16
+      ],
+      "id": "fd45d472-9ada-42da-a2db-1bcb4b9efb32",
+      "name": "Edit Image"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appwt3vBeVFT0hcyy",
+          "mode": "list",
+          "cachedResultName": "Prompt Finalists",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblc3aDLfoHyOorc4",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy/tblc3aDLfoHyOorc4"
+        },
+        "filterByFormula": "=IS_SAME({Erstellt}, TODAY(), 'day')",
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Erstellt"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        176,
+        96
+      ],
+      "id": "cb5bd4b8-2881-4644-a730-6bcc29758061",
+      "name": "Search records TODAY",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "getAll",
+        "bucketName": "ai-stock-assets",
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        208,
+        320
+      ],
+      "id": "cf52e6e1-0a36-4805-90ac-abf8973c7f04",
+      "name": "Get many folders",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "bucketName": "ai-stock-assets",
+        "returnAll": true,
+        "options": {
+          "folderKey": "final/"
+        }
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        384,
+        320
+      ],
+      "id": "a8fa5046-1cdb-4795-822c-fac3db770a0c",
+      "name": "Get many files",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "bucketName": "ai-stock-assets",
+        "fileKey": "={{ $json['S3 URL (Final)'] }}"
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        384,
+        96
+      ],
+      "id": "abb07a33-ff0f-4686-ae86-3d538f16aa42",
+      "name": "Download a file",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b8db9239-f7ee-4376-95a0-d56c62b49ed0",
+              "leftValue": "={{ $json.error }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        96
+      ],
+      "id": "9b4f8221-d532-4f47-a1d2-885d54159b87",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "fileName": "=assets_{{ $now.toUTC().format('yyyy-MM-dd_HH-mm-ss') }}.zip"
+      },
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        96
+      ],
+      "id": "1ca85d58-4219-418c-87aa-8d7883e84581",
+      "name": "Compression"
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "data"
+            }
+          ]
+        },
+        "options": {
+          "includeBinaries": true,
+          "keepOnlyUnique": false
+        }
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        784,
+        96
+      ],
+      "id": "c87e2d59-33aa-4145-9c56-fd97be584c3d",
+      "name": "Aggregate"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Generate Image (single prompt)1": {
+      "main": [
+        [
+          {
+            "node": "Predictions from AI to base64 images1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Generate Image (single prompt)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get no-brands-prompt": {
+      "main": [
+        [
+          {
+            "node": "Convert no-brands to JSON",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search records TODAY",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert no-brands to JSON": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Set Filename of Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Filename of Result": {
+      "main": [
+        [
+          {
+            "node": "Convert to JPG1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Single Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Image (single prompt)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to JPG1": {
+      "main": [
+        [
+          {
+            "node": "Upload file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Create file from text1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create file from text1": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set base64 data": {
+      "main": [
+        [
+          {
+            "node": "extract data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract data": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Image Reviewer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Image Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Image Reviewer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Reviewer": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        []
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Edit Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records TODAY": {
+      "main": [
+        [
+          {
+            "node": "Download a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many folders": {
+      "main": [
+        [
+          {
+            "node": "Get many files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compression": {
+      "main": [
+        []
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Compression",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7255cdd8-5a55-4f29-9e87-460c3e468c6b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "MnS0NSXsRho5tJzu",
+  "tags": [
+    {
+      "updatedAt": "2024-11-18T17:10:09.372Z",
+      "createdAt": "2024-11-18T17:10:09.372Z",
+      "id": "nANHCSDcUZVnXobo",
+      "name": "Draft"
+    }
+  ]
+}

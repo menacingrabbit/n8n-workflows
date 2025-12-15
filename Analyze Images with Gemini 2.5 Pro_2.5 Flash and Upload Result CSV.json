@@ -1,0 +1,578 @@
+{
+  "name": "Analyze Images with Gemini 2.5 Pro/2.5 Flash and Upload Result CSV",
+  "nodes": [
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Filename",
+              "value": "{{get(split(5.result; \",\"); 1)}}"
+            },
+            {
+              "name": "Title",
+              "value": "{{get(split(5.result; \",\"); 2)}}"
+            },
+            {
+              "name": "Description",
+              "value": "{{get(split(5.result; \",\"); 3)}}"
+            },
+            {
+              "name": "Keywords",
+              "value": "{{replace(49.`$1`; newline; emptystring)}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "09385908-6cb4-4f13-95ad-45f43b3b145d",
+      "name": "SetVariables",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "aef44d23-ef3d-4b5a-9081-52fc76ddea13",
+      "name": "CreateAdvancedAggregator",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 1,
+      "position": [
+        64,
+        32
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4e901bf4-ef79-4cef-a112-244da56fef6a",
+      "name": "Break",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        352
+      ],
+      "webhookId": "1ab17ad3-01ab-4cea-a171-9be73934f959"
+    },
+    {
+      "parameters": {
+        "content": "[\n  {\n    \"id\": \"6AF240BD4606D67F!1204\",\n    \"createdDateTime\": \"2024-02-17T12:55:45Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:55:45Z\",\n    \"name\": \"DJI_0756.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VUAQAAAAAA\",\n    \"size\": 67178238,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1206\",\n    \"createdDateTime\": \"2024-02-17T12:55:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:55:56Z\",\n    \"name\": \"DJI_0755.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VWAQAAAAAA\",\n    \"size\": 126991444,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1205\",\n    \"createdDateTime\": \"2024-02-17T12:55:54Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:55:54Z\",\n    \"name\": \"DJI_0757.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VVAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1208\",\n    \"createdDateTime\": \"2024-02-17T12:55:59Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:55:59Z\",\n    \"name\": \"DJI_0758.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VYAQAAAAAA\",\n    \"size\": 4098348,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1207\",\n    \"createdDateTime\": \"2024-02-17T12:55:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:55:56Z\",\n    \"name\": \"DJI_0757.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VXAQAAAAAA\",\n    \"size\": 4124938,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1210\",\n    \"createdDateTime\": \"2024-02-17T12:56:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:03Z\",\n    \"name\": \"DJI_0759.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V2AQAAAAAA\",\n    \"size\": 4102545,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1209\",\n    \"createdDateTime\": \"2024-02-17T12:56:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:01Z\",\n    \"name\": \"DJI_0754.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VZAQAAAAAA\",\n    \"size\": 267075570,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1212\",\n    \"createdDateTime\": \"2024-02-17T12:56:05Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:05Z\",\n    \"name\": \"DJI_0760.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V4AQAAAAAA\",\n    \"size\": 4080191,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1211\",\n    \"createdDateTime\": \"2024-02-17T12:56:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:03Z\",\n    \"name\": \"DJI_0758.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V3AQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1214\",\n    \"createdDateTime\": \"2024-02-17T12:56:07Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:07Z\",\n    \"name\": \"DJI_0760.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V6AQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1213\",\n    \"createdDateTime\": \"2024-02-17T12:56:06Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:06Z\",\n    \"name\": \"DJI_0759.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V5AQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1216\",\n    \"createdDateTime\": \"2024-02-17T12:56:13Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:13Z\",\n    \"name\": \"DJI_0761.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WAAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1215\",\n    \"createdDateTime\": \"2024-02-17T12:56:08Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:08Z\",\n    \"name\": \"DJI_0761.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V7AQAAAAAA\",\n    \"size\": 4307203,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1218\",\n    \"createdDateTime\": \"2024-02-17T12:56:20Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:20Z\",\n    \"name\": \"DJI_0765.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WCAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1217\",\n    \"createdDateTime\": \"2024-02-17T12:56:13Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:13Z\",\n    \"name\": \"DJI_0763.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WBAQAAAAAA\",\n    \"size\": 46543225,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1220\",\n    \"createdDateTime\": \"2024-02-17T12:56:25Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:25Z\",\n    \"name\": \"DJI_0762.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WEAQAAAAAA\",\n    \"size\": 119575423,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1219\",\n    \"createdDateTime\": \"2024-02-17T12:56:22Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:22Z\",\n    \"name\": \"DJI_0765.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WDAQAAAAAA\",\n    \"size\": 4221642,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1222\",\n    \"createdDateTime\": \"2024-02-17T12:56:29Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:29Z\",\n    \"name\": \"DJI_0766.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WGAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1221\",\n    \"createdDateTime\": \"2024-02-17T12:56:27Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:27Z\",\n    \"name\": \"DJI_0766.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WFAQAAAAAA\",\n    \"size\": 4322237,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1224\",\n    \"createdDateTime\": \"2024-02-17T12:56:39Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:39Z\",\n    \"name\": \"DJI_0767.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WIAQAAAAAA\",\n    \"size\": 57123296,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1223\",\n    \"createdDateTime\": \"2024-02-17T12:56:39Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:39Z\",\n    \"name\": \"DJI_0768.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WHAQAAAAAA\",\n    \"size\": 44287033,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1226\",\n    \"createdDateTime\": \"2024-02-17T12:56:59Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:59Z\",\n    \"name\": \"DJI_0769.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WKAQAAAAAA\",\n    \"size\": 49605097,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1225\",\n    \"createdDateTime\": \"2024-02-17T12:56:52Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:56:52Z\",\n    \"name\": \"DJI_0770.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WJAQAAAAAA\",\n    \"size\": 80363550,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1228\",\n    \"createdDateTime\": \"2024-02-17T12:57:05Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:05Z\",\n    \"name\": \"DJI_0772.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WMAQAAAAAA\",\n    \"size\": 4186499,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1227\",\n    \"createdDateTime\": \"2024-02-17T12:57:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:01Z\",\n    \"name\": \"DJI_0771.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WLAQAAAAAA\",\n    \"size\": 47160835,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1230\",\n    \"createdDateTime\": \"2024-02-17T12:57:13Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:13Z\",\n    \"name\": \"DJI_0773.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WOAQAAAAAA\",\n    \"size\": 4198967,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1229\",\n    \"createdDateTime\": \"2024-02-17T12:57:10Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:10Z\",\n    \"name\": \"DJI_0772.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WNAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1232\",\n    \"createdDateTime\": \"2024-02-17T12:57:29Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:29Z\",\n    \"name\": \"DJI_0774.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WQAQAAAAAA\",\n    \"size\": 53815931,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1231\",\n    \"createdDateTime\": \"2024-02-17T12:57:18Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:18Z\",\n    \"name\": \"DJI_0773.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WPAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1234\",\n    \"createdDateTime\": \"2024-02-17T12:57:34Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:34Z\",\n    \"name\": \"DJI_0764.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WSAQAAAAAA\",\n    \"size\": 483838020,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1233\",\n    \"createdDateTime\": \"2024-02-17T12:57:32Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:32Z\",\n    \"name\": \"DJI_0776.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WRAQAAAAAA\",\n    \"size\": 13171330,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1236\",\n    \"createdDateTime\": \"2024-02-17T12:57:42Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:42Z\",\n    \"name\": \"DJI_0777.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WUAQAAAAAA\",\n    \"size\": 67316002,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1235\",\n    \"createdDateTime\": \"2024-02-17T12:57:41Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:41Z\",\n    \"name\": \"DJI_0775.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WTAQAAAAAA\",\n    \"size\": 137329610,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1238\",\n    \"createdDateTime\": \"2024-02-17T12:57:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:47Z\",\n    \"name\": \"DJI_0778.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WWAQAAAAAA\",\n    \"size\": 109804153,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1237\",\n    \"createdDateTime\": \"2024-02-17T12:57:44Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:44Z\",\n    \"name\": \"DJI_0779.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WVAQAAAAAA\",\n    \"size\": 3948031,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1240\",\n    \"createdDateTime\": \"2024-02-17T12:57:53Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:53Z\",\n    \"name\": \"DJI_0780.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WYAQAAAAAA\",\n    \"size\": 74582457,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1239\",\n    \"createdDateTime\": \"2024-02-17T12:57:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:48Z\",\n    \"name\": \"DJI_0779.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WXAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1242\",\n    \"createdDateTime\": \"2024-02-17T12:57:58Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:57:58Z\",\n    \"name\": \"DJI_0782.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W2AQAAAAAA\",\n    \"size\": 4133990,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1241\",\n    \"createdDateTime\": \"2024-02-17T12:57:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:30:48Z\",\n    \"name\": \"DJI_0782.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WZAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1245\",\n    \"createdDateTime\": \"2024-02-17T13:01:04Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:04Z\",\n    \"name\": \"DJI_0783.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W5AQAAAAAA\",\n    \"size\": 4136330,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1243\",\n    \"createdDateTime\": \"2024-02-17T12:58:00Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T12:58:00Z\",\n    \"name\": \"DJI_0781.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W3AQAAAAAA\",\n    \"size\": 62315012,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1247\",\n    \"createdDateTime\": \"2024-02-17T13:01:07Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:07Z\",\n    \"name\": \"DJI_0783.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W7AQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1246\",\n    \"createdDateTime\": \"2024-02-17T13:01:06Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:06Z\",\n    \"name\": \"DJI_0784.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W6AQAAAAAA\",\n    \"size\": 4132344,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1249\",\n    \"createdDateTime\": \"2024-02-17T13:01:12Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:12Z\",\n    \"name\": \"DJI_0784.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XBAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1248\",\n    \"createdDateTime\": \"2024-02-17T13:01:10Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:10Z\",\n    \"name\": \"DJI_0785.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XAAQAAAAAA\",\n    \"size\": 4241632,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1251\",\n    \"createdDateTime\": \"2024-02-17T13:01:26Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:26Z\",\n    \"name\": \"DJI_0788.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XDAQAAAAAA\",\n    \"size\": 24121870,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1250\",\n    \"createdDateTime\": \"2024-02-17T13:01:14Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:14Z\",\n    \"name\": \"DJI_0785.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XCAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1253\",\n    \"createdDateTime\": \"2024-02-17T13:01:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:48Z\",\n    \"name\": \"DJI_0787.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XFAQAAAAAA\",\n    \"size\": 119751945,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1252\",\n    \"createdDateTime\": \"2024-02-17T13:01:29Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:01:29Z\",\n    \"name\": \"DJI_0786.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XEAQAAAAAA\",\n    \"size\": 70163170,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1255\",\n    \"createdDateTime\": \"2024-02-17T13:02:20Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:20Z\",\n    \"name\": \"DJI_0790.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XHAQAAAAAA\",\n    \"size\": 109795812,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1254\",\n    \"createdDateTime\": \"2024-02-17T13:02:17Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:17Z\",\n    \"name\": \"DJI_0789.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XGAQAAAAAA\",\n    \"size\": 110205577,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1257\",\n    \"createdDateTime\": \"2024-02-17T13:02:46Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:46Z\",\n    \"name\": \"DJI_0793.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XJAQAAAAAA\",\n    \"size\": 54645367,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1256\",\n    \"createdDateTime\": \"2024-02-17T13:02:28Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:28Z\",\n    \"name\": \"DJI_0791.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XIAQAAAAAA\",\n    \"size\": 76530869,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1259\",\n    \"createdDateTime\": \"2024-02-17T13:02:57Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:57Z\",\n    \"name\": \"DJI_0794.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XLAQAAAAAA\",\n    \"size\": 83508850,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1258\",\n    \"createdDateTime\": \"2024-02-17T13:02:51Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:02:51Z\",\n    \"name\": \"DJI_0792.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XKAQAAAAAA\",\n    \"size\": 101059729,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1261\",\n    \"createdDateTime\": \"2024-02-17T13:03:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:03Z\",\n    \"name\": \"DJI_0796.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XNAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1260\",\n    \"createdDateTime\": \"2024-02-17T13:03:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:01Z\",\n    \"name\": \"DJI_0796.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XMAQAAAAAA\",\n    \"size\": 4127782,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1263\",\n    \"createdDateTime\": \"2024-02-17T13:03:09Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:09Z\",\n    \"name\": \"DJI_0797.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XPAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1262\",\n    \"createdDateTime\": \"2024-02-17T13:03:06Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:06Z\",\n    \"name\": \"DJI_0797.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XOAQAAAAAA\",\n    \"size\": 4159518,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1265\",\n    \"createdDateTime\": \"2024-02-17T13:03:14Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:14Z\",\n    \"name\": \"DJI_0795.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XRAQAAAAAA\",\n    \"size\": 125196068,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1264\",\n    \"createdDateTime\": \"2024-02-17T13:03:13Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:13Z\",\n    \"name\": \"DJI_0798.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XQAQAAAAAA\",\n    \"size\": 4183660,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1267\",\n    \"createdDateTime\": \"2024-02-17T13:03:18Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:18Z\",\n    \"name\": \"DJI_0798.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XTAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1266\",\n    \"createdDateTime\": \"2024-02-17T13:03:16Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:16Z\",\n    \"name\": \"DJI_0799.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XSAQAAAAAA\",\n    \"size\": 4277155,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1269\",\n    \"createdDateTime\": \"2024-02-17T13:03:40Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:40Z\",\n    \"name\": \"DJI_0800.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XVAQAAAAAA\",\n    \"size\": 4106339,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1268\",\n    \"createdDateTime\": \"2024-02-17T13:03:28Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:28Z\",\n    \"name\": \"DJI_0799.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XUAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1271\",\n    \"createdDateTime\": \"2024-02-17T13:03:58Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:58Z\",\n    \"name\": \"DJI_0803.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XXAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1270\",\n    \"createdDateTime\": \"2024-02-17T13:03:43Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:03:43Z\",\n    \"name\": \"DJI_0800.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XWAQAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1273\",\n    \"createdDateTime\": \"2024-02-17T13:05:18Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:18Z\",\n    \"name\": \"DJI_0801.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XZAQAAAAAA\",\n    \"size\": 182293466,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1272\",\n    \"createdDateTime\": \"2024-02-17T13:04:09Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:04:09Z\",\n    \"name\": \"DJI_0803.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2XYAQAAAAAA\",\n    \"size\": 4162223,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1275\",\n    \"createdDateTime\": \"2024-02-17T13:05:31Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:31Z\",\n    \"name\": \"DJI_0805.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X3AQAAAAAA\",\n    \"size\": 69390357,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1274\",\n    \"createdDateTime\": \"2024-02-17T13:05:23Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:23Z\",\n    \"name\": \"DJI_0804.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X2AQAAAAAA\",\n    \"size\": 170280808,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1277\",\n    \"createdDateTime\": \"2024-02-17T13:05:40Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:40Z\",\n    \"name\": \"DJI_0807.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X5AQAAAAAA\",\n    \"size\": 67703105,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1276\",\n    \"createdDateTime\": \"2024-02-17T13:05:32Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:32Z\",\n    \"name\": \"DJI_0806.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X4AQAAAAAA\",\n    \"size\": 43491664,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1279\",\n    \"createdDateTime\": \"2024-02-17T13:05:45Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:45Z\",\n    \"name\": \"DJI_0802.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X7AQAAAAAA\",\n    \"size\": 506731979,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1278\",\n    \"createdDateTime\": \"2024-02-17T13:05:43Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:43Z\",\n    \"name\": \"DJI_0808.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2X6AQAAAAAA\",\n    \"size\": 78472783,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1281\",\n    \"createdDateTime\": \"2024-02-17T13:05:52Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:52Z\",\n    \"name\": \"DJI_0810.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QBAUAAAAAA\",\n    \"size\": 65617645,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1280\",\n    \"createdDateTime\": \"2024-02-17T13:05:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:48Z\",\n    \"name\": \"DJI_0809.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QAAUAAAAAA\",\n    \"size\": 58358616,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1283\",\n    \"createdDateTime\": \"2024-02-17T13:05:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:56Z\",\n    \"name\": \"DJI_0813.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QDAUAAAAAA\",\n    \"size\": 4169962,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1282\",\n    \"createdDateTime\": \"2024-02-17T13:05:54Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:54Z\",\n    \"name\": \"DJI_0811.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QCAUAAAAAA\",\n    \"size\": 74250522,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1285\",\n    \"createdDateTime\": \"2024-02-17T13:05:58Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:58Z\",\n    \"name\": \"DJI_0813.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QFAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1284\",\n    \"createdDateTime\": \"2024-02-17T13:05:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:56Z\",\n    \"name\": \"DJI_0812.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QEAUAAAAAA\",\n    \"size\": 66203426,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1287\",\n    \"createdDateTime\": \"2024-02-17T13:05:59Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:59Z\",\n    \"name\": \"DJI_0815.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QHAUAAAAAA\",\n    \"size\": 3973050,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1286\",\n    \"createdDateTime\": \"2024-02-17T13:05:58Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:05:58Z\",\n    \"name\": \"DJI_0814.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QGAUAAAAAA\",\n    \"size\": 3879954,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1289\",\n    \"createdDateTime\": \"2024-02-17T13:06:02Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:02Z\",\n    \"name\": \"DJI_0816.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QJAUAAAAAA\",\n    \"size\": 3971787,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1288\",\n    \"createdDateTime\": \"2024-02-17T13:06:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:01Z\",\n    \"name\": \"DJI_0814.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QIAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1291\",\n    \"createdDateTime\": \"2024-02-17T13:06:06Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:06Z\",\n    \"name\": \"DJI_0816.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QLAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1290\",\n    \"createdDateTime\": \"2024-02-17T13:06:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:03Z\",\n    \"name\": \"DJI_0815.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QKAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1293\",\n    \"createdDateTime\": \"2024-02-17T13:06:08Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:08Z\",\n    \"name\": \"DJI_0817.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QNAUAAAAAA\",\n    \"size\": 46320143,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1292\",\n    \"createdDateTime\": \"2024-02-17T13:06:08Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:08Z\",\n    \"name\": \"DJI_0818.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QMAUAAAAAA\",\n    \"size\": 4149572,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1295\",\n    \"createdDateTime\": \"2024-02-17T13:06:11Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:11Z\",\n    \"name\": \"DJI_0818.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QPAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1294\",\n    \"createdDateTime\": \"2024-02-17T13:06:09Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:09Z\",\n    \"name\": \"DJI_0819.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QOAUAAAAAA\",\n    \"size\": 4158214,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1297\",\n    \"createdDateTime\": \"2024-02-17T13:06:15Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:15Z\",\n    \"name\": \"DJI_0820.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QRAUAAAAAA\",\n    \"size\": 52921433,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1296\",\n    \"createdDateTime\": \"2024-02-17T13:06:14Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:14Z\",\n    \"name\": \"DJI_0819.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QQAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1299\",\n    \"createdDateTime\": \"2024-02-17T13:06:17Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:17Z\",\n    \"name\": \"DJI_0821.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QTAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1298\",\n    \"createdDateTime\": \"2024-02-17T13:06:16Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:16Z\",\n    \"name\": \"DJI_0821.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QSAUAAAAAA\",\n    \"size\": 3933069,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1301\",\n    \"createdDateTime\": \"2024-02-17T13:06:22Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:22Z\",\n    \"name\": \"DJI_0823.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QVAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1300\",\n    \"createdDateTime\": \"2024-02-17T13:06:19Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:19Z\",\n    \"name\": \"DJI_0823.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QUAUAAAAAA\",\n    \"size\": 3912978,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1303\",\n    \"createdDateTime\": \"2024-02-17T13:06:25Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:25Z\",\n    \"name\": \"DJI_0824.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QXAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1302\",\n    \"createdDateTime\": \"2024-02-17T13:06:24Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:24Z\",\n    \"name\": \"DJI_0824.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QWAUAAAAAA\",\n    \"size\": 4047977,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1305\",\n    \"createdDateTime\": \"2024-02-17T13:06:32Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:32Z\",\n    \"name\": \"DJI_0825.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QZAUAAAAAA\",\n    \"size\": 51265364,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1304\",\n    \"createdDateTime\": \"2024-02-17T13:06:31Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:31Z\",\n    \"name\": \"DJI_0822.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2QYAUAAAAAA\",\n    \"size\": 181313024,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1307\",\n    \"createdDateTime\": \"2024-02-17T13:06:41Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:41Z\",\n    \"name\": \"DJI_0828.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q3AUAAAAAA\",\n    \"size\": 4311529,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1306\",\n    \"createdDateTime\": \"2024-02-17T13:06:39Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:39Z\",\n    \"name\": \"DJI_0828.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q2AUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1309\",\n    \"createdDateTime\": \"2024-02-17T13:06:44Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:44Z\",\n    \"name\": \"DJI_0826.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q5AUAAAAAA\",\n    \"size\": 195157412,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1308\",\n    \"createdDateTime\": \"2024-02-17T13:06:43Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:43Z\",\n    \"name\": \"DJI_0827.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q4AUAAAAAA\",\n    \"size\": 101692965,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1311\",\n    \"createdDateTime\": \"2024-02-17T13:06:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:47Z\",\n    \"name\": \"DJI_0830.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q7AUAAAAAA\",\n    \"size\": 4412035,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1310\",\n    \"createdDateTime\": \"2024-02-17T13:06:45Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:45Z\",\n    \"name\": \"DJI_0829.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2Q6AUAAAAAA\",\n    \"size\": 4343522,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1313\",\n    \"createdDateTime\": \"2024-02-17T13:06:49Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:49Z\",\n    \"name\": \"DJI_0830.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RBAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1312\",\n    \"createdDateTime\": \"2024-02-17T13:06:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:48Z\",\n    \"name\": \"DJI_0829.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RAAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1315\",\n    \"createdDateTime\": \"2024-02-17T13:06:53Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:53Z\",\n    \"name\": \"DJI_0831.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RDAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1314\",\n    \"createdDateTime\": \"2024-02-17T13:06:50Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:50Z\",\n    \"name\": \"DJI_0831.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RCAUAAAAAA\",\n    \"size\": 4504464,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1317\",\n    \"createdDateTime\": \"2024-02-17T13:06:55Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:55Z\",\n    \"name\": \"DJI_0833.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RFAUAAAAAA\",\n    \"size\": 3986431,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1316\",\n    \"createdDateTime\": \"2024-02-17T13:06:55Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:55Z\",\n    \"name\": \"DJI_0833.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2REAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1319\",\n    \"createdDateTime\": \"2024-02-17T13:06:59Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:59Z\",\n    \"name\": \"DJI_0832.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RHAUAAAAAA\",\n    \"size\": 104510844,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1318\",\n    \"createdDateTime\": \"2024-02-17T13:06:57Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:06:57Z\",\n    \"name\": \"DJI_0834.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RGAUAAAAAA\",\n    \"size\": 4423368,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1321\",\n    \"createdDateTime\": \"2024-02-17T13:07:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:01Z\",\n    \"name\": \"DJI_0835.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RJAUAAAAAA\",\n    \"size\": 4050277,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1320\",\n    \"createdDateTime\": \"2024-02-17T13:07:00Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:00Z\",\n    \"name\": \"DJI_0834.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RIAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1323\",\n    \"createdDateTime\": \"2024-02-17T13:07:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:03Z\",\n    \"name\": \"DJI_0835.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RLAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1322\",\n    \"createdDateTime\": \"2024-02-17T13:07:03Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:03Z\",\n    \"name\": \"DJI_0836.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RKAUAAAAAA\",\n    \"size\": 4814708,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1325\",\n    \"createdDateTime\": \"2024-02-17T13:07:06Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:06Z\",\n    \"name\": \"DJI_0838.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RNAUAAAAAA\",\n    \"size\": 4039931,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1324\",\n    \"createdDateTime\": \"2024-02-17T13:07:04Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:04Z\",\n    \"name\": \"DJI_0836.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RMAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1327\",\n    \"createdDateTime\": \"2024-02-17T13:07:11Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:11Z\",\n    \"name\": \"DJI_0839.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RPAUAAAAAA\",\n    \"size\": 4043787,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1326\",\n    \"createdDateTime\": \"2024-02-17T13:07:09Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:09Z\",\n    \"name\": \"DJI_0838.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2ROAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1329\",\n    \"createdDateTime\": \"2024-02-17T13:07:17Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:17Z\",\n    \"name\": \"DJI_0840.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RRAUAAAAAA\",\n    \"size\": 39417346,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1328\",\n    \"createdDateTime\": \"2024-02-17T13:07:11Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:11Z\",\n    \"name\": \"DJI_0839.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RQAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1331\",\n    \"createdDateTime\": \"2024-02-17T13:07:19Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:19Z\",\n    \"name\": \"DJI_0841.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RTAUAAAAAA\",\n    \"size\": 4304681,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1330\",\n    \"createdDateTime\": \"2024-02-17T13:07:19Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:19Z\",\n    \"name\": \"DJI_0841.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RSAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1333\",\n    \"createdDateTime\": \"2024-02-17T13:07:24Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:24Z\",\n    \"name\": \"DJI_0842.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RVAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1332\",\n    \"createdDateTime\": \"2024-02-17T13:07:21Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:21Z\",\n    \"name\": \"DJI_0842.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RUAUAAAAAA\",\n    \"size\": 5063625,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1335\",\n    \"createdDateTime\": \"2024-02-17T13:07:34Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:34Z\",\n    \"name\": \"DJI_0844.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RXAUAAAAAA\",\n    \"size\": 4309534,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1334\",\n    \"createdDateTime\": \"2024-02-17T13:07:31Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:31Z\",\n    \"name\": \"DJI_0844.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RWAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1337\",\n    \"createdDateTime\": \"2024-02-17T13:07:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:48Z\",\n    \"name\": \"DJI_0846.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RZAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1336\",\n    \"createdDateTime\": \"2024-02-17T13:07:41Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:41Z\",\n    \"name\": \"DJI_0843.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2RYAUAAAAAA\",\n    \"size\": 137962051,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1339\",\n    \"createdDateTime\": \"2024-02-17T13:08:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:01Z\",\n    \"name\": \"DJI_0847.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R3AUAAAAAA\",\n    \"size\": 43456287,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1338\",\n    \"createdDateTime\": \"2024-02-17T13:07:51Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:07:51Z\",\n    \"name\": \"DJI_0846.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R2AUAAAAAA\",\n    \"size\": 4163389,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1341\",\n    \"createdDateTime\": \"2024-02-17T13:08:08Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:08Z\",\n    \"name\": \"DJI_0845.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R5AUAAAAAA\",\n    \"size\": 307553314,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1340\",\n    \"createdDateTime\": \"2024-02-17T13:08:07Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:07Z\",\n    \"name\": \"DJI_0848.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R4AUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1343\",\n    \"createdDateTime\": \"2024-02-17T13:08:10Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:10Z\",\n    \"name\": \"DJI_0837.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R7AUAAAAAA\",\n    \"size\": 807876268,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1342\",\n    \"createdDateTime\": \"2024-02-17T13:08:09Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:09Z\",\n    \"name\": \"DJI_0848.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2R6AUAAAAAA\",\n    \"size\": 4348593,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1345\",\n    \"createdDateTime\": \"2024-02-17T13:08:18Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:18Z\",\n    \"name\": \"DJI_0851.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SBAUAAAAAA\",\n    \"size\": 4135352,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1344\",\n    \"createdDateTime\": \"2024-02-17T13:08:16Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:16Z\",\n    \"name\": \"DJI_0851.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SAAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1347\",\n    \"createdDateTime\": \"2024-02-17T13:08:23Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:23Z\",\n    \"name\": \"DJI_0853.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SDAUAAAAAA\",\n    \"size\": 17005013,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1346\",\n    \"createdDateTime\": \"2024-02-17T13:08:19Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:19Z\",\n    \"name\": \"DJI_0849.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SCAUAAAAAA\",\n    \"size\": 93160260,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1349\",\n    \"createdDateTime\": \"2024-02-17T13:08:31Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:31Z\",\n    \"name\": \"DJI_0855.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SFAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1348\",\n    \"createdDateTime\": \"2024-02-17T13:08:25Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:25Z\",\n    \"name\": \"DJI_0850.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SEAUAAAAAA\",\n    \"size\": 164440586,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1351\",\n    \"createdDateTime\": \"2024-02-17T13:08:33Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:33Z\",\n    \"name\": \"DJI_0855.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SHAUAAAAAA\",\n    \"size\": 4255614,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1350\",\n    \"createdDateTime\": \"2024-02-17T13:08:32Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:32Z\",\n    \"name\": \"DJI_0852.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SGAUAAAAAA\",\n    \"size\": 108338758,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1353\",\n    \"createdDateTime\": \"2024-02-17T13:08:37Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:37Z\",\n    \"name\": \"DJI_0854.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SJAUAAAAAA\",\n    \"size\": 111082768,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1352\",\n    \"createdDateTime\": \"2024-02-17T13:08:35Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:35Z\",\n    \"name\": \"DJI_0856.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SIAUAAAAAA\",\n    \"size\": 4259767,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1355\",\n    \"createdDateTime\": \"2024-02-17T13:08:40Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:40Z\",\n    \"name\": \"DJI_0858.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SLAUAAAAAA\",\n    \"size\": 4082551,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1354\",\n    \"createdDateTime\": \"2024-02-17T13:08:38Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:38Z\",\n    \"name\": \"DJI_0856.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SKAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1357\",\n    \"createdDateTime\": \"2024-02-17T13:08:44Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:44Z\",\n    \"name\": \"DJI_0859.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SNAUAAAAAA\",\n    \"size\": 4483660,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1356\",\n    \"createdDateTime\": \"2024-02-17T13:08:41Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:41Z\",\n    \"name\": \"DJI_0858.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SMAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1359\",\n    \"createdDateTime\": \"2024-02-17T13:08:50Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:50Z\",\n    \"name\": \"DJI_0857.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SPAUAAAAAA\",\n    \"size\": 151303972,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1358\",\n    \"createdDateTime\": \"2024-02-17T13:08:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:48Z\",\n    \"name\": \"DJI_0859.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SOAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1361\",\n    \"createdDateTime\": \"2024-02-17T13:08:54Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:54Z\",\n    \"name\": \"DJI_0862.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SRAUAAAAAA\",\n    \"size\": 4179196,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1360\",\n    \"createdDateTime\": \"2024-02-17T13:08:52Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:52Z\",\n    \"name\": \"DJI_0860.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SQAUAAAAAA\",\n    \"size\": 51418659,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1363\",\n    \"createdDateTime\": \"2024-02-17T13:08:57Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:57Z\",\n    \"name\": \"DJI_0863.JPG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2STAUAAAAAA\",\n    \"size\": 4147518,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1362\",\n    \"createdDateTime\": \"2024-02-17T13:08:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:56Z\",\n    \"name\": \"DJI_0861.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SSAUAAAAAA\",\n    \"size\": 50696733,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1365\",\n    \"createdDateTime\": \"2024-02-17T13:08:59Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:59Z\",\n    \"name\": \"DJI_0863.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SVAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1364\",\n    \"createdDateTime\": \"2024-02-17T13:08:58Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:08:58Z\",\n    \"name\": \"DJI_0862.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SUAUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1367\",\n    \"createdDateTime\": \"2024-02-17T13:09:10Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:09:10Z\",\n    \"name\": \"DJI_0866.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SXAUAAAAAA\",\n    \"size\": 87419616,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1366\",\n    \"createdDateTime\": \"2024-02-17T13:09:07Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:09:07Z\",\n    \"name\": \"DJI_0865.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SWAUAAAAAA\",\n    \"size\": 57610454,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1369\",\n    \"createdDateTime\": \"2024-02-17T13:09:16Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:09:16Z\",\n    \"name\": \"DJI_0864.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SZAUAAAAAA\",\n    \"size\": 216194372,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1368\",\n    \"createdDateTime\": \"2024-02-17T13:09:16Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:09:16Z\",\n    \"name\": \"DJI_0867.MP4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2SYAUAAAAAA\",\n    \"size\": 65506790,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1370\",\n    \"createdDateTime\": \"2024-02-17T13:09:20Z\",\n    \"lastModifiedDateTime\": \"2024-02-17T13:09:20Z\",\n    \"name\": \"DJI_0868.DNG\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2S2AUAAAAAA\",\n    \"size\": 18524288,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Mini 2\",\n    \"mimeType\": \"image/DNG\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1716\",\n    \"createdDateTime\": \"2024-02-18T05:26:36Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:36Z\",\n    \"name\": \"DJI_0759.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VUAYAAAAAA\",\n    \"size\": 3367544,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1718\",\n    \"createdDateTime\": \"2024-02-18T05:26:36Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:36Z\",\n    \"name\": \"DJI_0758.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VWAYAAAAAA\",\n    \"size\": 3293108,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1717\",\n    \"createdDateTime\": \"2024-02-18T05:26:36Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:36Z\",\n    \"name\": \"DJI_0757.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VVAYAAAAAA\",\n    \"size\": 2462601,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1720\",\n    \"createdDateTime\": \"2024-02-18T05:26:39Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:39Z\",\n    \"name\": \"DJI_0765.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VYAYAAAAAA\",\n    \"size\": 2508168,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1719\",\n    \"createdDateTime\": \"2024-02-18T05:26:38Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:38Z\",\n    \"name\": \"DJI_0761.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VXAYAAAAAA\",\n    \"size\": 1991746,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1722\",\n    \"createdDateTime\": \"2024-02-18T05:26:41Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:41Z\",\n    \"name\": \"DJI_0766.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V2AYAAAAAA\",\n    \"size\": 3265560,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1721\",\n    \"createdDateTime\": \"2024-02-18T05:26:39Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:39Z\",\n    \"name\": \"DJI_0760.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2VZAYAAAAAA\",\n    \"size\": 3353845,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1724\",\n    \"createdDateTime\": \"2024-02-18T05:26:45Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:45Z\",\n    \"name\": \"DJI_0773.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V4AYAAAAAA\",\n    \"size\": 3894131,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1723\",\n    \"createdDateTime\": \"2024-02-18T05:26:43Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:43Z\",\n    \"name\": \"DJI_0772.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V3AYAAAAAA\",\n    \"size\": 2686345,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1726\",\n    \"createdDateTime\": \"2024-02-18T05:26:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:47Z\",\n    \"name\": \"DJI_0782.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V6AYAAAAAA\",\n    \"size\": 3667938,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1725\",\n    \"createdDateTime\": \"2024-02-18T05:26:45Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:45Z\",\n    \"name\": \"DJI_0779.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V5AYAAAAAA\",\n    \"size\": 3107560,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1728\",\n    \"createdDateTime\": \"2024-02-18T05:26:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:47Z\",\n    \"name\": \"DJI_0784.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WAAYAAAAAA\",\n    \"size\": 2735144,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1727\",\n    \"createdDateTime\": \"2024-02-18T05:26:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:47Z\",\n    \"name\": \"DJI_0783.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V7AYAAAAAA\",\n    \"size\": 2802232,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1730\",\n    \"createdDateTime\": \"2024-02-18T05:26:51Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:51Z\",\n    \"name\": \"DJI_0796.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WCAYAAAAAA\",\n    \"size\": 2953572,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1729\",\n    \"createdDateTime\": \"2024-02-18T05:26:48Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:48Z\",\n    \"name\": \"DJI_0785.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WBAYAAAAAA\",\n    \"size\": 2650942,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1733\",\n    \"createdDateTime\": \"2024-02-18T05:26:52Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:52Z\",\n    \"name\": \"DJI_0799.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WFAYAAAAAA\",\n    \"size\": 2915297,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1731\",\n    \"createdDateTime\": \"2024-02-18T05:26:51Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:51Z\",\n    \"name\": \"DJI_0797.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WDAYAAAAAA\",\n    \"size\": 3646606,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1735\",\n    \"createdDateTime\": \"2024-02-18T05:26:56Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:56Z\",\n    \"name\": \"DJI_0803.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WHAYAAAAAA\",\n    \"size\": 2808877,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1734\",\n    \"createdDateTime\": \"2024-02-18T05:26:55Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:26:55Z\",\n    \"name\": \"DJI_0800.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WGAYAAAAAA\",\n    \"size\": 2692266,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1738\",\n    \"createdDateTime\": \"2024-02-18T05:27:01Z\",\n    \"lastModifiedDateTime\": \"2024-02-18T05:27:01Z\",\n    \"name\": \"DJI_0815.jpg\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2WKAYAAAAAA\",\n    \"size\": 778602,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai/Drohne Fotos (Lightroom)\",\n    \"mimeType\": \"image/jpeg\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!1947\",\n    \"createdDateTime\": \"2024-02-19T16:20:47Z\",\n    \"lastModifiedDateTime\": \"2024-02-19T16:20:47Z\",\n    \"name\": \"19.02.2024, 22-45-14 GMT+7.mp4\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2U3A4AAAAAA\",\n    \"size\": 608250640,\n    \"path\": \"/drive/root:/Fotos/2024_02_17-Chiang Mai\",\n    \"mimeType\": \"video/mp4\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!703\",\n    \"createdDateTime\": \"2019-06-12T17:13:07Z\",\n    \"lastModifiedDateTime\": \"2019-06-12T17:13:07Z\",\n    \"name\": \"Erste Schritte mit OneDrive.pdf\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2V7AIAAAAAA\",\n    \"size\": 1027259,\n    \"path\": \"/drive/root:\",\n    \"mimeType\": \"application/pdf\"\n  },\n  {\n    \"id\": \"6AF240BD4606D67F!2015\",\n    \"createdDateTime\": \"2024-04-19T20:13:47Z\",\n    \"lastModifiedDateTime\": \"2024-04-19T20:17:31Z\",\n    \"name\": \"CopilotAnswers-20240420-031346.xlsx\",\n    \"webUrl\": \"https://onedrive.live.com?cid=6AF240BD4606D67F&id=01I5U5S6T72YDENPKA6IQIA2W7A4AAAAAA\",\n    \"size\": 15842,\n    \"path\": \"/drive/root:/Documents\",\n    \"mimeType\": \"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\"\n  }\n]",
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1344,
+        944
+      ],
+      "typeVersion": 1,
+      "id": "6b4d8e25-b03f-4e1e-8ee5-c4ba368effa6",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1RbFkpajHuvSvebRHHNUdLOVeuQ16QJgE",
+          "mode": "list",
+          "cachedResultName": "n8n Elestio Workflow",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1RbFkpajHuvSvebRHHNUdLOVeuQ16QJgE"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        304
+      ],
+      "id": "7c242bfa-2d43-4bf9-81be-907a1151af10",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "[\n  {\n    \"parents\": [\n      \"1RbFkpajHuvSvebRHHNUdLOVeuQ16QJgE\"\n    ],\n    \"lastModifyingUser\": {\n      \"displayName\": \"bratwurstfan\",\n      \"kind\": \"drive#user\",\n      \"me\": true,\n      \"permissionId\": \"03112281485951015392\",\n      \"emailAddress\": \"sigmatix.web@gmail.com\",\n      \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\"\n    },\n    \"owners\": [\n      {\n        \"displayName\": \"bratwurstfan\",\n        \"kind\": \"drive#user\",\n        \"me\": true,\n        \"permissionId\": \"03112281485951015392\",\n        \"emailAddress\": \"sigmatix.web@gmail.com\",\n        \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\"\n      }\n    ],\n    \"permissions\": [\n      {\n        \"kind\": \"drive#permission\",\n        \"id\": \"03112281485951015392\",\n        \"type\": \"user\",\n        \"emailAddress\": \"sigmatix.web@gmail.com\",\n        \"role\": \"owner\",\n        \"displayName\": \"bratwurstfan\",\n        \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\",\n        \"deleted\": false,\n        \"pendingOwner\": false\n      }\n    ],\n    \"spaces\": [\n      \"drive\"\n    ],\n    \"capabilities\": {\n      \"canAcceptOwnership\": false,\n      \"canAddChildren\": false,\n      \"canAddMyDriveParent\": false,\n      \"canChangeCopyRequiresWriterPermission\": true,\n      \"canChangeItemDownloadRestriction\": true,\n      \"canChangeSecurityUpdateEnabled\": false,\n      \"canChangeViewersCanCopyContent\": true,\n      \"canComment\": true,\n      \"canCopy\": true,\n      \"canDelete\": true,\n      \"canDisableInheritedPermissions\": false,\n      \"canDownload\": true,\n      \"canEdit\": true,\n      \"canEnableInheritedPermissions\": true,\n      \"canListChildren\": false,\n      \"canModifyContent\": true,\n      \"canModifyContentRestriction\": true,\n      \"canModifyEditorContentRestriction\": true,\n      \"canModifyOwnerContentRestriction\": true,\n      \"canModifyLabels\": false,\n      \"canMoveChildrenWithinDrive\": false,\n      \"canMoveItemIntoTeamDrive\": true,\n      \"canMoveItemOutOfDrive\": true,\n      \"canMoveItemWithinDrive\": true,\n      \"canReadLabels\": false,\n      \"canReadRevisions\": true,\n      \"canRemoveChildren\": false,\n      \"canRemoveContentRestriction\": false,\n      \"canRemoveMyDriveParent\": true,\n      \"canRename\": true,\n      \"canShare\": true,\n      \"canTrash\": true,\n      \"canUntrash\": true\n    },\n    \"permissionIds\": [\n      \"03112281485951015392\"\n    ],\n    \"imageMediaMetadata\": {\n      \"width\": 961,\n      \"height\": 539,\n      \"rotation\": 0\n    },\n    \"linkShareMetadata\": {\n      \"securityUpdateEligible\": false,\n      \"securityUpdateEnabled\": true\n    },\n    \"downloadRestrictions\": {\n      \"itemDownloadRestriction\": {\n        \"restrictedForReaders\": false,\n        \"restrictedForWriters\": false\n      },\n      \"effectiveDownloadRestrictionWithContext\": {\n        \"restrictedForReaders\": false,\n        \"restrictedForWriters\": false\n      }\n    },\n    \"kind\": \"drive#file\",\n    \"id\": \"1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN\",\n    \"name\": \"01_test_test.jpg\",\n    \"mimeType\": \"image/jpeg\",\n    \"starred\": false,\n    \"trashed\": false,\n    \"explicitlyTrashed\": false,\n    \"version\": \"2\",\n    \"webContentLink\": \"https://drive.google.com/uc?id=1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN&export=download\",\n    \"webViewLink\": \"https://drive.google.com/file/d/1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN/view?usp=drivesdk\",\n    \"iconLink\": \"https://drive-thirdparty.googleusercontent.com/16/type/image/jpeg\",\n    \"hasThumbnail\": true,\n    \"thumbnailLink\": \"https://lh3.googleusercontent.com/drive-storage/AJQWtBNwTLgHgAq0UJ-6YVbER6OwcIYx3fUO8XBml4Yk5AUPI8CC20mFc4BHnTymtjIMLW9ifM_ZdbNDUEo1Xde4NQaEkkzeYwrnpq77EBhovUF_AgA=s220\",\n    \"thumbnailVersion\": \"1\",\n    \"viewedByMe\": true,\n    \"viewedByMeTime\": \"2025-10-07T14:57:20.567Z\",\n    \"createdTime\": \"2025-10-07T14:57:20.567Z\",\n    \"modifiedTime\": \"2025-10-06T22:51:42.000Z\",\n    \"modifiedByMeTime\": \"2025-10-06T22:51:42.000Z\",\n    \"modifiedByMe\": true,\n    \"shared\": false,\n    \"ownedByMe\": true,\n    \"viewersCanCopyContent\": true,\n    \"copyRequiresWriterPermission\": false,\n    \"writersCanShare\": true,\n    \"originalFilename\": \"01_test_test.jpg\",\n    \"fullFileExtension\": \"jpg\",\n    \"fileExtension\": \"jpg\",\n    \"md5Checksum\": \"50b5741a5a982dfda1a2f2501c5fd1c7\",\n    \"sha1Checksum\": \"4dcc306980e7fd041e65d14152635438ba12dff7\",\n    \"sha256Checksum\": \"f9e42dc668b22a664db29c48534480456d0a8aeafd240c897af67eba8242a46c\",\n    \"size\": \"481136\",\n    \"quotaBytesUsed\": \"481136\",\n    \"headRevisionId\": \"0BxyewrP3hk_7SUY2SnFCaFZXYUJNc2Nvb0s4bWRlejMwaFdBPQ\",\n    \"isAppAuthorized\": false,\n    \"inheritedPermissionsDisabled\": false\n  }\n]",
+        "width": 576
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        768
+      ],
+      "id": "de623fd3-f2cb-4759-8cdf-a3b41b65cb93",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "=Act as an expert image analyst and metadata generator. Your task is to meticulously analyze the provided image and its associated filename. Generate the following information based on your analysis, strictly adhering to the specified formats and constraints.\n\nInput: You will receive an image and its original filename.   Analysis Requirements: \n- Identify Core Elements: Determine the main subject(s), objects, actions occurring, and any identifiable location or setting. \n- Interpret Ambiguity: If the image contains ambiguities, provide the most likely or visually dominant interpretation. \n- Tone: Maintain a neutral, objective, and informative tone throughout the generated text. \n- Hint 1: You may use the provided filename as a helpful hint to identify the image's content too. \n- Hint 2: You may use the image's metadata to extract the GPS data location coordinates, if available, to get information about the geo location and region or city the image was shot to get additional information and inspiration.  \n\nOutput Generation: \nFilename: Use the exact original filename provided. \nTitle: Create a concise and descriptive title for the image, accurately capturing the main subject or essence. Maximum length: 100 characters. Do not use any commas in the title.  Description: Write a brief, factual description of the image, providing context or elaborating slightly on the title. Length must be between 100 and 150 characters. Do not use any commas in the description. \nTags: Generate a comprehensive list of relevant and decisive tags.  \n- Content: Tags must accurately represent the visual elements, concepts, and themes depicted. \n- Prioritization: Prioritize tags related to specific objects, actions depicted, and identifiable locations first. Then, include relevant tags for composition, prominent colors, and overall mood/atmosphere.  \n- Quantity: Include a minimum of 30 tags and a maximum of 45 tags. \n- Order: Order tags from most relevant/specific/strength first to more general/conceptual last. \n- Style: 75 percent of the keywords should be single-word, 25 percent may be two-word. \n- Format: Separate tags with a comma followed by a space (, ). \n- Exclusions: Crucially, DO NOT include any of the following in the tags, title, or description: Brand names, Registered Trademarks, NSFW content (words or concepts), racist terms, sexual content, subjective opinions (e.g., \"beautiful\", \"sad\" - unless describing a recognized artistic style like 'impressionistic'), or overly casual/colloquial language. If religious themes are present, describe them factually and formally using neutral terminology.  \n\nOutput Format: You MUST output the information in a single line, strictly adhering to the following format, with NO additional text, labels, explanations, line breaks, or formatting whatsoever:  \n\n{filename},{title},{description},{tag1, tag2, tag3, ..., tagN}  \n\nAnalyze the image and use the provided filename: {{ $json.files.filename }}",
+        "inputType": "binary",
+        "binaryPropertyName": "=Upload_File_{{$runIndex}}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        48
+      ],
+      "id": "f6f10b6c-1029-408c-8f19-286eb93663fe",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "caJO8aNvP9d4qI23",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "What's in this image?",
+        "options": {
+          "passthroughBinaryImages": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -832,
+        304
+      ],
+      "id": "c70a2a51-6cc9-42fc-918a-025494e95a73",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        512
+      ],
+      "id": "9cbeb52d-5779-4f61-bfbf-4412d7ccef3c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "caJO8aNvP9d4qI23",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Image Analysis",
+        "formDescription": "Upoad your files for analysis",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upload File",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -1200,
+        32
+      ],
+      "id": "f3b31892-d7d8-450e-ad72-26fdf52c492b",
+      "name": "On form submission",
+      "webhookId": "82112b35-409a-47f5-b8a9-23c051e6100d"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $execution.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -736,
+        512
+      ],
+      "id": "cec39e5f-39e0-4736-8ffb-bdb5064f79da",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "content": "## I'm a note \n[\n  {\n    \"parents\": [\n      \"1RbFkpajHuvSvebRHHNUdLOVeuQ16QJgE\"\n    ],\n    \"lastModifyingUser\": {\n      \"displayName\": \"bratwurstfan\",\n      \"kind\": \"drive#user\",\n      \"me\": true,\n      \"permissionId\": \"03112281485951015392\",\n      \"emailAddress\": \"sigmatix.web@gmail.com\",\n      \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\"\n    },\n    \"owners\": [\n      {\n        \"displayName\": \"bratwurstfan\",\n        \"kind\": \"drive#user\",\n        \"me\": true,\n        \"permissionId\": \"03112281485951015392\",\n        \"emailAddress\": \"sigmatix.web@gmail.com\",\n        \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\"\n      }\n    ],\n    \"permissions\": [\n      {\n        \"kind\": \"drive#permission\",\n        \"id\": \"03112281485951015392\",\n        \"type\": \"user\",\n        \"emailAddress\": \"sigmatix.web@gmail.com\",\n        \"role\": \"owner\",\n        \"displayName\": \"bratwurstfan\",\n        \"photoLink\": \"https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64\",\n        \"deleted\": false,\n        \"pendingOwner\": false\n      }\n    ],\n    \"spaces\": [\n      \"drive\"\n    ],\n    \"capabilities\": {\n      \"canAcceptOwnership\": false,\n      \"canAddChildren\": false,\n      \"canAddMyDriveParent\": false,\n      \"canChangeCopyRequiresWriterPermission\": true,\n      \"canChangeItemDownloadRestriction\": true,\n      \"canChangeSecurityUpdateEnabled\": false,\n      \"canChangeViewersCanCopyContent\": true,\n      \"canComment\": true,\n      \"canCopy\": true,\n      \"canDelete\": true,\n      \"canDisableInheritedPermissions\": false,\n      \"canDownload\": true,\n      \"canEdit\": true,\n      \"canEnableInheritedPermissions\": true,\n      \"canListChildren\": false,\n      \"canModifyContent\": true,\n      \"canModifyContentRestriction\": true,\n      \"canModifyEditorContentRestriction\": true,\n      \"canModifyOwnerContentRestriction\": true,\n      \"canModifyLabels\": false,\n      \"canMoveChildrenWithinDrive\": false,\n      \"canMoveItemIntoTeamDrive\": true,\n      \"canMoveItemOutOfDrive\": true,\n      \"canMoveItemWithinDrive\": true,\n      \"canReadLabels\": false,\n      \"canReadRevisions\": true,\n      \"canRemoveChildren\": false,\n      \"canRemoveContentRestriction\": false,\n      \"canRemoveMyDriveParent\": true,\n      \"canRename\": true,\n      \"canShare\": true,\n      \"canTrash\": true,\n      \"canUntrash\": true\n    },\n    \"permissionIds\": [\n      \"03112281485951015392\"\n    ],\n    \"imageMediaMetadata\": {\n      \"width\": 961,\n      \"height\": 539,\n      \"rotation\": 0\n    },\n    \"linkShareMetadata\": {\n      \"securityUpdateEligible\": false,\n      \"securityUpdateEnabled\": true\n    },\n    \"downloadRestrictions\": {\n      \"itemDownloadRestriction\": {\n        \"restrictedForReaders\": false,\n        \"restrictedForWriters\": false\n      },\n      \"effectiveDownloadRestrictionWithContext\": {\n        \"restrictedForReaders\": false,\n        \"restrictedForWriters\": false\n      }\n    },\n    \"kind\": \"drive#file\",\n    \"id\": \"1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN\",\n    \"name\": \"01_test_test.jpg\",\n    \"mimeType\": \"image/jpeg\",\n    \"starred\": false,\n    \"trashed\": false,\n    \"explicitlyTrashed\": false,\n    \"version\": \"2\",\n    \"webContentLink\": \"https://drive.google.com/uc?id=1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN&export=download\",\n    \"webViewLink\": \"https://drive.google.com/file/d/1KFG8fRjgkpDh3mNZ1SyKVk8tc-PhnRpN/view?usp=drivesdk\",\n    \"iconLink\": \"https://drive-thirdparty.googleusercontent.com/16/type/image/jpeg\",\n    \"hasThumbnail\": true,\n    \"thumbnailLink\": \"https://lh3.googleusercontent.com/drive-storage/AJQWtBNwTLgHgAq0UJ-6YVbER6OwcIYx3fUO8XBml4Yk5AUPI8CC20mFc4BHnTymtjIMLW9ifM_ZdbNDUEo1Xde4NQaEkkzeYwrnpq77EBhovUF_AgA=s220\",\n    \"thumbnailVersion\": \"1\",\n    \"viewedByMe\": true,\n    \"viewedByMeTime\": \"2025-10-07T14:57:20.567Z\",\n    \"createdTime\": \"2025-10-07T14:57:20.567Z\",\n    \"modifiedTime\": \"2025-10-06T22:51:42.000Z\",\n    \"modifiedByMeTime\": \"2025-10-06T22:51:42.000Z\",\n    \"modifiedByMe\": true,\n    \"shared\": false,\n    \"ownedByMe\": true,\n    \"viewersCanCopyContent\": true,\n    \"copyRequiresWriterPermission\": false,\n    \"writersCanShare\": true,\n    \"originalFilename\": \"01_test_test.jpg\",\n    \"fullFileExtension\": \"jpg\",\n    \"fileExtension\": \"jpg\",\n    \"md5Checksum\": \"50b5741a5a982dfda1a2f2501c5fd1c7\",\n    \"sha1Checksum\": \"4dcc306980e7fd041e65d14152635438ba12dff7\",\n    \"sha256Checksum\": \"f9e42dc668b22a664db29c48534480456d0a8aeafd240c897af67eba8242a46c\",\n    \"size\": \"481136\",\n    \"quotaBytesUsed\": \"481136\",\n    \"headRevisionId\": \"0BxyewrP3hk_7SUY2SnFCaFZXYUJNc2Nvb0s4bWRlejMwaFdBPQ\",\n    \"isAppAuthorized\": false,\n    \"inheritedPermissionsDisabled\": false\n  }\n]"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        496
+      ],
+      "id": "7b188019-19d5-4ff9-a496-b4a582455ba7",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1024,
+        304
+      ],
+      "id": "29f98ddf-7633-4551-91e8-47adb695ce04",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "11fac50f-ee82-4f37-bad8-89eae96fa05e",
+              "name": "prompt",
+              "value": "=Act as an expert image analyst and metadata generator. Your task is to meticulously analyze the provided image and its associated filename. Generate the following information based on your analysis, strictly adhering to the specified formats and constraints.\n\nInput: You will receive an image and its original filename.   Analysis Requirements: \n- Identify Core Elements: Determine the main subject(s), objects, actions occurring, and any identifiable location or setting. \n- Interpret Ambiguity: If the image contains ambiguities, provide the most likely or visually dominant interpretation. \n- Tone: Maintain a neutral, objective, and informative tone throughout the generated text. \n- Hint 1: You may use the provided filename as a helpful hint to identify the image's content too. \n- Hint 2: You may use the image's metadata to extract the GPS data location coordinates, if available, to get information about the geo location and region or city the image was shot to get additional information and inspiration.  \n\nOutput Generation: \nFilename: Use the exact original filename provided. \nTitle: Create a concise and descriptive title for the image, accurately capturing the main subject or essence. Maximum length: 100 characters. Do not use any commas in the title.  Description: Write a brief, factual description of the image, providing context or elaborating slightly on the title. Length must be between 100 and 150 characters. Do not use any commas in the description. \nTags: Generate a comprehensive list of relevant and decisive tags.  \n- Content: Tags must accurately represent the visual elements, concepts, and themes depicted. \n- Prioritization: Prioritize tags related to specific objects, actions depicted, and identifiable locations first. Then, include relevant tags for composition, prominent colors, and overall mood/atmosphere.  \n- Quantity: Include a minimum of 30 tags and a maximum of 45 tags. \n- Order: Order tags from most relevant/specific/strength first to more general/conceptual last. \n- Style: 75 percent of the keywords should be single-word, 25 percent may be two-word. \n- Format: Separate tags with a comma followed by a space (, ). \n- Exclusions: Crucially, DO NOT include any of the following in the tags, title, or description: Brand names, Registered Trademarks, NSFW content (words or concepts), racist terms, sexual content, subjective opinions (e.g., \"beautiful\", \"sad\" - unless describing a recognized artistic style like 'impressionistic'), or overly casual/colloquial language. If religious themes are present, describe them factually and formally using neutral terminology.  \n\nOutput Format: You MUST output the information in a single line, strictly adhering to the following format, with NO additional text, labels, explanations, line breaks, or formatting whatsoever:  \n\n{filename},{title},{description},{tag1, tag2, tag3, ..., tagN}  \n\nAnalyze the image and use the provided filename: {{ $json['Upload File'][0].filename }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -480,
+        -112
+      ],
+      "id": "f0baa35b-40e0-4940-971a-248a97ead9c3",
+      "name": "Set Prompt"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -800,
+        32
+      ],
+      "id": "da6bde96-6933-4c7a-b5cf-c2ea3cbb3f56",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "[\"Upload File\"]",
+        "include": "allOtherFields",
+        "options": {
+          "destinationFieldName": "files",
+          "includeBinary": true
+        }
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        32
+      ],
+      "id": "5b5a10a0-79ef-453b-9996-127b54991eee",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {
+    "Google Drive Trigger": [
+      {
+        "json": {
+          "parents": [
+            "1RbFkpajHuvSvebRHHNUdLOVeuQ16QJgE"
+          ],
+          "lastModifyingUser": {
+            "displayName": "bratwurstfan",
+            "kind": "drive#user",
+            "me": true,
+            "permissionId": "03112281485951015392",
+            "emailAddress": "sigmatix.web@gmail.com",
+            "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64"
+          },
+          "owners": [
+            {
+              "displayName": "bratwurstfan",
+              "kind": "drive#user",
+              "me": true,
+              "permissionId": "03112281485951015392",
+              "emailAddress": "sigmatix.web@gmail.com",
+              "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64"
+            }
+          ],
+          "permissions": [
+            {
+              "kind": "drive#permission",
+              "id": "03112281485951015392",
+              "type": "user",
+              "emailAddress": "sigmatix.web@gmail.com",
+              "role": "owner",
+              "displayName": "bratwurstfan",
+              "photoLink": "https://lh3.googleusercontent.com/a/ACg8ocJH2Te4elQB7Pq8WGMlBjCwry0mGKFu1480-zY1aG99K-4aOmgNYg=s64",
+              "deleted": false,
+              "pendingOwner": false
+            }
+          ],
+          "spaces": [
+            "drive"
+          ],
+          "capabilities": {
+            "canAcceptOwnership": false,
+            "canAddChildren": false,
+            "canAddMyDriveParent": false,
+            "canChangeCopyRequiresWriterPermission": true,
+            "canChangeItemDownloadRestriction": true,
+            "canChangeSecurityUpdateEnabled": false,
+            "canChangeViewersCanCopyContent": true,
+            "canComment": true,
+            "canCopy": true,
+            "canDelete": true,
+            "canDisableInheritedPermissions": false,
+            "canDownload": true,
+            "canEdit": true,
+            "canEnableInheritedPermissions": true,
+            "canListChildren": false,
+            "canModifyContent": true,
+            "canModifyContentRestriction": true,
+            "canModifyEditorContentRestriction": true,
+            "canModifyOwnerContentRestriction": true,
+            "canModifyLabels": false,
+            "canMoveChildrenWithinDrive": false,
+            "canMoveItemIntoTeamDrive": true,
+            "canMoveItemOutOfDrive": true,
+            "canMoveItemWithinDrive": true,
+            "canReadLabels": false,
+            "canReadRevisions": true,
+            "canRemoveChildren": false,
+            "canRemoveContentRestriction": false,
+            "canRemoveMyDriveParent": true,
+            "canRename": true,
+            "canShare": true,
+            "canTrash": true,
+            "canUntrash": true
+          },
+          "permissionIds": [
+            "03112281485951015392"
+          ],
+          "imageMediaMetadata": {
+            "width": 961,
+            "height": 539,
+            "rotation": 0
+          },
+          "linkShareMetadata": {
+            "securityUpdateEligible": false,
+            "securityUpdateEnabled": true
+          },
+          "downloadRestrictions": {
+            "itemDownloadRestriction": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            },
+            "effectiveDownloadRestrictionWithContext": {
+              "restrictedForReaders": false,
+              "restrictedForWriters": false
+            }
+          },
+          "kind": "drive#file",
+          "id": "141yEnVAOMx_K5hiAq7I4LO0nZliblPDj",
+          "name": "01_test_test.jpg",
+          "mimeType": "image/jpeg",
+          "starred": false,
+          "trashed": false,
+          "explicitlyTrashed": false,
+          "version": "2",
+          "webContentLink": "https://drive.google.com/uc?id=141yEnVAOMx_K5hiAq7I4LO0nZliblPDj&export=download",
+          "webViewLink": "https://drive.google.com/file/d/141yEnVAOMx_K5hiAq7I4LO0nZliblPDj/view?usp=drivesdk",
+          "iconLink": "https://drive-thirdparty.googleusercontent.com/16/type/image/jpeg",
+          "hasThumbnail": true,
+          "thumbnailLink": "https://lh3.googleusercontent.com/drive-storage/AJQWtBPzt3dMcw-hRHW9BEBZ_hHebPfdfgJ93ARebP4jrzBUq3y7nnMXg7tH3jghNQr6fDHRHtZSVEwSeabU0ysxfU0zGQ_FcGADe7clVOGonW9PslQ=s220",
+          "thumbnailVersion": "1",
+          "viewedByMe": true,
+          "viewedByMeTime": "2025-10-07T20:11:37.431Z",
+          "createdTime": "2025-10-07T20:11:37.431Z",
+          "modifiedTime": "2025-10-06T22:51:42.000Z",
+          "modifiedByMeTime": "2025-10-06T22:51:42.000Z",
+          "modifiedByMe": true,
+          "shared": false,
+          "ownedByMe": true,
+          "viewersCanCopyContent": true,
+          "copyRequiresWriterPermission": false,
+          "writersCanShare": true,
+          "originalFilename": "01_test_test.jpg",
+          "fullFileExtension": "jpg",
+          "fileExtension": "jpg",
+          "md5Checksum": "50b5741a5a982dfda1a2f2501c5fd1c7",
+          "sha1Checksum": "4dcc306980e7fd041e65d14152635438ba12dff7",
+          "sha256Checksum": "f9e42dc668b22a664db29c48534480456d0a8aeafd240c897af67eba8242a46c",
+          "size": "481136",
+          "quotaBytesUsed": "481136",
+          "headRevisionId": "0BxyewrP3hk_7bHRhWk9paDdVOWUwTnRteXFSS0ZTNmU2Z01NPQ",
+          "isAppAuthorized": false,
+          "inheritedPermissionsDisabled": false
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Break": {
+      "main": [
+        []
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Prompt": {
+      "main": [
+        []
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Set Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "605fdfbc-84c9-4a0f-b20b-8720ebf1116a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "sCptpDHXzaDo6VZJ",
+  "tags": []
+}

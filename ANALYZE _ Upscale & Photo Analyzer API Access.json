@@ -1,0 +1,2359 @@
+{
+  "name": "ANALYZE | Upscale & Photo Analyzer API Access",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2176,
+        64
+      ],
+      "id": "b54cebd8-c5a0-40bb-ab66-6556d6fa4752",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e7e996c-e3b9-400e-82ae-f989842d5485",
+              "name": "prompt",
+              "value": "={{ $('Get linked prompt').item.json.Prompt }}",
+              "type": "string"
+            },
+            {
+              "id": "338626d3-5cc9-4e66-a022-69ac87f51975",
+              "name": "recordId",
+              "value": "={{ $('Search Candidate (Master Prompt Permutations)').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "eba41998-5f74-4d60-97b3-e4d86a065027",
+              "name": "imageUrl",
+              "value": "={{ $('Search Candidate (Master Prompt Permutations)').item.json['S3 URL'] }}",
+              "type": "string"
+            },
+            {
+              "id": "741d0727-5c06-44f4-a788-ea3badc2bed5",
+              "name": "outputFormats",
+              "value": "[\"Adobe\"]",
+              "type": "array"
+            },
+            {
+              "id": "afcb6940-3180-4404-bb3f-67f6ffb7e042",
+              "name": "modelUsed",
+              "value": "={{ $('Search Candidate (Master Prompt Permutations)').item.json['Model Used'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f5bd40d1-206f-4cf6-8d41-bcfdeefe1d50",
+              "name": "baseId",
+              "value": "appLcMR5LVuuSMCJS",
+              "type": "string"
+            },
+            {
+              "id": "3ee42f0e-5b6f-4fde-83ad-037ca0bbeb88",
+              "name": "tableId",
+              "value": "tbllixa3DRkVsGexs",
+              "type": "string"
+            },
+            {
+              "id": "acf1fe57-c54e-4d86-803d-c3c3e7bf0d66",
+              "name": "originRecordId",
+              "value": "={{ $('Search Candidate (Master Prompt Permutations)').item.json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1376,
+        160
+      ],
+      "id": "2e66489e-ea94-4656-a77f-b5f27c53db3c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Master Prompts and Permutation)",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblYlBgyOKPUHmnjr",
+          "mode": "list",
+          "cachedResultName": "Permutation Prompts",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tblYlBgyOKPUHmnjr"
+        },
+        "id": "={{ $json.Prompt[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1616,
+        160
+      ],
+      "id": "2de7f98a-648a-4fb0-9051-e490c6c473ad",
+      "name": "Get linked prompt",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Master Prompts and Permutation)",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbllixa3DRkVsGexs",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tbllixa3DRkVsGexs"
+        },
+        "filterByFormula": "={Status} = 'Upscale & Publish'",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1872,
+        160
+      ],
+      "id": "4d714bc6-bab3-4708-bb81-a7b3d8527dba",
+      "name": "Search Candidate (Master Prompt Permutations)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4vsnpFvPtyn4tD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl4vsnpFvPtyn4tD"
+        },
+        "id": "={{ $json.Prompt[0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1616,
+        -32
+      ],
+      "id": "3704de91-b544-4bd8-b811-b37292a52bd1",
+      "name": "Get linked prompt1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e7e996c-e3b9-400e-82ae-f989842d5485",
+              "name": "prompt",
+              "value": "={{ $('Get linked prompt1').item.json['Final Prompt'] }}",
+              "type": "string"
+            },
+            {
+              "id": "338626d3-5cc9-4e66-a022-69ac87f51975",
+              "name": "recordId",
+              "value": "={{ $('Get linked prompt1').item.json.id}}",
+              "type": "string"
+            },
+            {
+              "id": "eba41998-5f74-4d60-97b3-e4d86a065027",
+              "name": "imageUrl",
+              "value": "={{ $('Search Candidate (Christmas)').item.json['S3 URL'] }}",
+              "type": "string"
+            },
+            {
+              "id": "741d0727-5c06-44f4-a788-ea3badc2bed5",
+              "name": "outputFormats",
+              "value": "[\"Adobe\"]",
+              "type": "array"
+            },
+            {
+              "id": "087bdd8c-398f-4aef-8b91-ccc2cde53cd5",
+              "name": "modelUsed",
+              "value": "={{ $('Search Candidate (Christmas)').item.json['Model Used'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1d6e33c1-3df4-464f-9a75-81f73ac560fe",
+              "name": "baseId",
+              "value": "appDbJpweNuDTjOZC",
+              "type": "string"
+            },
+            {
+              "id": "a9b168b5-787b-44ec-8fcd-d8525e353474",
+              "name": "tableId",
+              "value": "tbl4vsnpFvPtyn4tD",
+              "type": "string"
+            },
+            {
+              "id": "e61f34db-b22d-44cd-aca2-d03aa759ba78",
+              "name": "originRecordId",
+              "value": "={{ $('Search Candidate (Christmas)').item.json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1376,
+        -32
+      ],
+      "id": "9a19fc47-3bdf-4813-a7db-6c7a3a297602",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7e7e996c-e3b9-400e-82ae-f989842d5485",
+              "name": "prompt",
+              "value": "={{ $json.prompt }}",
+              "type": "string"
+            },
+            {
+              "id": "338626d3-5cc9-4e66-a022-69ac87f51975",
+              "name": "recordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "eba41998-5f74-4d60-97b3-e4d86a065027",
+              "name": "imageUrl",
+              "value": "={{ $json.imageUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "741d0727-5c06-44f4-a788-ea3badc2bed5",
+              "name": "outputFormats",
+              "value": "[\"Adobe\"]",
+              "type": "array"
+            },
+            {
+              "id": "b8dc8e2b-ae10-4c61-a5d4-899d62a8c585",
+              "name": "modelUsed",
+              "value": "={{ $json.modelUsed }}",
+              "type": "string"
+            },
+            {
+              "id": "aac7fdd2-34ae-4979-bea4-b3287e114ae1",
+              "name": "baseId",
+              "value": "={{ $json.baseId }}",
+              "type": "string"
+            },
+            {
+              "id": "3f9c4f5d-ff35-4a42-a6c3-1f90f2bd64f3",
+              "name": "tableId",
+              "value": "={{ $json.tableId }}",
+              "type": "string"
+            },
+            {
+              "id": "2c23c763-5a0d-4f9f-bff3-b7518e9844ac",
+              "name": "originRecordId",
+              "value": "={{ $json.originRecordId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1040,
+        64
+      ],
+      "id": "c75f9a69-bd74-4b33-8f66-aba0206cde89",
+      "name": "Collect IDs"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4vsnpFvPtyn4tD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl4vsnpFvPtyn4tD"
+        },
+        "filterByFormula": "={Status} = 'Upscale & Publish'",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1872,
+        -32
+      ],
+      "id": "c862fb35-0e27-4c64-a0b1-7cde8d2a29c7",
+      "name": "Search Candidate (Christmas)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "bucketName": "ai-stock-assets",
+        "fileKey": "={{ $json.imageUrl }}"
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        160
+      ],
+      "id": "0cb737a5-8eeb-414e-826d-2b0a55d6b822",
+      "name": "Download a file",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.wavespeed.ai/api/v3/predictions/{{ $json.data.id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        304,
+        160
+      ],
+      "id": "ab368c2e-56a5-4973-86e6-317323ed4b1c",
+      "name": "Get Status",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "mBx0KbDdcBuvU57z",
+          "name": "WaveSpeed n8n Bearer Auth"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        304
+      ],
+      "id": "0cf1fa5e-2004-4876-a8f8-b63c83a0c35d",
+      "name": "Wait",
+      "webhookId": "bbd28cad-2d78-4fd7-941c-b77ec2afe693"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Get Status').item.json.data.status }}",
+                    "rightValue": "completed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "add3bd71-d038-4967-ba59-1240a2686fe8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Completed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "681c7eb3-c907-4413-915c-175428f45c5b",
+                    "leftValue": "={{ $('Get Status').item.json.data.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        512,
+        144
+      ],
+      "id": "3a019ab3-b34c-498a-8d18-ae357782d530",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "content": "## Upscale and Poll Status until Complete",
+        "height": 416,
+        "width": 864
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "bdc6fbf2-fc03-4f06-8f24-cd09ae92446a",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data.outputs[0] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        944,
+        128
+      ],
+      "id": "acf55d0c-b7c3-43b2-9117-ed985e731872",
+      "name": "Get Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "mBx0KbDdcBuvU57z",
+          "name": "WaveSpeed n8n Bearer Auth"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2003061-9de2-47e3-8e06-04e67ac018ef",
+              "leftValue": "={{ $json.modelUsed }}",
+              "rightValue": "Seedream",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -752,
+        64
+      ],
+      "id": "0d5c4b3e-ddad-4de7-bc4b-91f7a877c189",
+      "name": "Upscale Necessary?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1bceae4-4710-4a75-94d3-26dfd26de597",
+              "name": "filename",
+              "value": "={{ $('Download a file').item.json.imageUrl.replace('candidates/','').replace('.jpg','_upscale.jpg') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1408,
+        128
+      ],
+      "id": "adbdf404-d456-4b87-8545-dea601719cef",
+      "name": "Set Filename"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 100,
+        "height": 100,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 93
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        128
+      ],
+      "id": "c92b4244-988a-4073-9e7d-99e0570f1e60",
+      "name": "Convert binary PNG to JPG (93%)"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://stock-photo-metadata-api-145532000117.us-central1.run.app/analyze-embed",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "this-is-my-service-api-key-hello"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "filename",
+              "value": "={{ $json.filename }}"
+            },
+            {
+              "name": "generateTwoPartKeywords",
+              "value": "true"
+            },
+            {
+              "name": "useFilename",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1760,
+        128
+      ],
+      "id": "2fbb5ddf-96fb-4be0-8948-987d1adca354",
+      "name": "Meta Data Photo Analyze API (Embed Picture)"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "ai-stock-assets",
+        "fileName": "={{ $json.filename }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        2352,
+        128
+      ],
+      "id": "34c9ebc5-c3d6-493b-9d2e-98133a4f2a1f",
+      "name": "Upload to final/",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1bceae4-4710-4a75-94d3-26dfd26de597",
+              "name": "filename",
+              "value": "=final/{{ $('Set Filename').item.json.filename }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2144,
+        128
+      ],
+      "id": "f0089cdb-c6cb-434c-b780-b91453b8cd65",
+      "name": "Set Filename Cloudflare"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appwt3vBeVFT0hcyy",
+          "mode": "list",
+          "cachedResultName": "Prompt Finalists",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblc3aDLfoHyOorc4",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy/tblc3aDLfoHyOorc4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Collect IDs').item.json.prompt }}",
+            "Status": "In progress",
+            "S3 URL (Final)": "={{ $('Set Filename Cloudflare').item.json.filename }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CSV",
+              "displayName": "CSV",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CSV Content",
+              "displayName": "CSV Content",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Erstellt",
+              "displayName": "Erstellt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2640,
+        128
+      ],
+      "id": "ee3d1151-617a-4020-a1bd-6f33429a92a2",
+      "name": "Save URL in Finalists Table",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 50,
+        "height": 50,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 70
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        336
+      ],
+      "id": "bf6b31f1-353e-4f95-8257-8710cd164d82",
+      "name": "Convert binary to JPG (70%) Preview"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2944,
+        320
+      ],
+      "id": "820fdf4b-75e9-4d6d-a128-739a4f68c3c7",
+      "name": "Merge",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -240,
+        160
+      ],
+      "id": "dbda9c4c-28de-473d-8fc2-14c320175a54",
+      "name": "Convert to Base64 (IMG)"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1696,
+        336
+      ],
+      "id": "8bcf6169-0de9-44f3-819f-7d0add8694b3",
+      "name": "Convert Preview to Base64"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.wavespeed.ai/api/v3/wavespeed-ai/seedvr2/image",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "enable_base64_output",
+              "value": "false"
+            },
+            {
+              "name": "enable_sync_mode",
+              "value": "false"
+            },
+            {
+              "name": "image",
+              "value": "={{ $json.data }}"
+            },
+            {
+              "name": "output_format",
+              "value": "png"
+            },
+            {
+              "name": "target_resolution",
+              "value": "4k"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        80,
+        160
+      ],
+      "id": "3ced15e4-eb43-4e6d-8d51-c7624793eb62",
+      "name": "Upscale SeedVR2",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "mBx0KbDdcBuvU57z",
+          "name": "WaveSpeed n8n Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "447c8c77-34ea-43a7-8dd5-a81f37de1495",
+              "name": "data.outputs",
+              "value": "[\"https://d2p7pge43lyniu.cloudfront.net/output/ffbedf82-99e7-4c46-91ea-039a9a8134ac-u2_90543159-7bb5-43af-867f-f649eccb30d1.png\"]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        944,
+        448
+      ],
+      "id": "af49cfaa-2523-4ba7-9a3f-105d4ffe97dd",
+      "name": "Backup Upscale for Testing"
+    },
+    {
+      "parameters": {
+        "content": "## Meta Data API Access\n### Call Google Service & Wait for Image with Embedded EXIF, IPTC and XMP Data",
+        "height": 480,
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        -176
+      ],
+      "id": "455512f5-ad40-4095-a3e4-f00bc3c1d936",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Upscale not Successful"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        944,
+        288
+      ],
+      "id": "99138a13-d784-4b63-acaf-141ad6386107",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/appwt3vBeVFT0hcyy/{{ $('Save URL in Finalists Table').first().json.id }}/Preview Image/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contentType",
+              "value": "image/jpg"
+            },
+            {
+              "name": "file",
+              "value": "={{ $json.data }}"
+            },
+            {
+              "name": "filename",
+              "value": "preview.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3168,
+        320
+      ],
+      "id": "cf16e37c-c097-49a6-b71b-c3b6c264bf1b",
+      "name": "Upload Preview to Finalists Record",
+      "retryOnFail": false,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "BhlAG9cjW9DMRGeD",
+          "name": "Airtable Bearer AuthAccount"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.baseId }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.tableId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Collect IDs').item.json.originRecordId }}",
+            "Status": "Done",
+            "S3 URL (Final)": "={{ $('Save URL in Finalists Table').first().json.fields['S3 URL (Final)'] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "S3 URL",
+              "displayName": "S3 URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt (from Prompt-1)",
+              "displayName": "Prompt (from Prompt-1)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Reject",
+                  "value": "Reject"
+                },
+                {
+                  "name": "Upscale & Publish",
+                  "value": "Upscale & Publish"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Model Used",
+              "displayName": "Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3472,
+        320
+      ],
+      "id": "2b105d27-54fa-4ec6-bf0b-d2d6ca15870d",
+      "name": "Update Candidate Record to Done",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "bucketName": "ai-stock-assets",
+        "fileKey": "={{ $json.imageUrl }}"
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -48
+      ],
+      "id": "df2f590d-05f6-4abc-a04a-f716403800ff",
+      "name": "Download File",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://stock-photo-metadata-api-145532000117.us-central1.run.app/analyze-embed",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "this-is-my-service-api-key-hello"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "filename",
+              "value": "={{ $json.filename }}"
+            },
+            {
+              "name": "generateTwoPartKeywords",
+              "value": "true"
+            },
+            {
+              "name": "useFilename",
+              "value": "false"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "image",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1760,
+        -48
+      ],
+      "id": "8347b399-5c55-4f46-84f8-d953beeee5d1",
+      "name": "Meta Data Photo Analyze API (Embed Picture) RAW"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1bceae4-4710-4a75-94d3-26dfd26de597",
+              "name": "filename",
+              "value": "={{ $('Download File').item.json.imageUrl.replace('candidates/','').replace('.jpg','_upscale.jpg') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1408,
+        -48
+      ],
+      "id": "9fd67721-0813-4edb-ad05-9b3b551a6727",
+      "name": "Set Filename RAW"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        -48
+      ],
+      "id": "c8bbf177-cdb9-4704-9a9b-ee08d65bccc6",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "ai-stock-assets",
+        "fileName": "={{ $json.filename }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        2352,
+        -48
+      ],
+      "id": "09b6b1b5-cad9-482d-813d-1b7318b7c5d2",
+      "name": "Upload to final/1",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appwt3vBeVFT0hcyy",
+          "mode": "list",
+          "cachedResultName": "Prompt Finalists",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblc3aDLfoHyOorc4",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appwt3vBeVFT0hcyy/tblc3aDLfoHyOorc4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Collect IDs').item.json.prompt }}",
+            "Status": "In progress",
+            "S3 URL (Final)": "={{ $('Set Filename Cloudflare1').item.json.filename }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CSV",
+              "displayName": "CSV",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "CSV Content",
+              "displayName": "CSV Content",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Erstellt",
+              "displayName": "Erstellt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2640,
+        -48
+      ],
+      "id": "0190d3f5-32d5-4b5f-bf67-b2fdbb7c7c9b",
+      "name": "Save URL in Finalists Table1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1bceae4-4710-4a75-94d3-26dfd26de597",
+              "name": "filename",
+              "value": "=final/{{ $json.filename }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2144,
+        -48
+      ],
+      "id": "eea596af-558a-4c21-9132-14e42ba3a2cc",
+      "name": "Set Filename Cloudflare1"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 50,
+        "height": 50,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 70
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        1408,
+        -336
+      ],
+      "id": "90ee95ae-f632-443d-9acb-599138c2e0d1",
+      "name": "Convert binary to JPG (70%) Preview1"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1696,
+        -336
+      ],
+      "id": "88f7c89e-f0de-4661-821b-dfc53a92fab6",
+      "name": "Convert Preview to Base"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2944,
+        -320
+      ],
+      "id": "34fab0ce-3027-4d09-ac30-f1e2b4d2452e",
+      "name": "Merge1",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/appwt3vBeVFT0hcyy/{{ $('Save URL in Finalists Table1').first().json.id }}/Preview Image/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contentType",
+              "value": "image/jpg"
+            },
+            {
+              "name": "file",
+              "value": "={{ $json.data }}"
+            },
+            {
+              "name": "filename",
+              "value": "preview.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3168,
+        -320
+      ],
+      "id": "108d1bed-20b9-44f8-914d-945cbb841dcb",
+      "name": "Upload Preview to Finalists Record1",
+      "retryOnFail": false,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "BhlAG9cjW9DMRGeD",
+          "name": "Airtable Bearer AuthAccount"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.baseId }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.tableId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Collect IDs').item.json.originRecordId }}",
+            "Status": "Done",
+            "S3 URL (Final)": "={{ $('Save URL in Finalists Table1').first().json.fields['S3 URL (Final)'] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "S3 URL",
+              "displayName": "S3 URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Final Prompt (from Prompt)",
+              "displayName": "Final Prompt (from Prompt)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Reject",
+                  "value": "Reject"
+                },
+                {
+                  "name": "Upscale & Publish",
+                  "value": "Upscale & Publish"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Model Used",
+              "displayName": "Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "ImagineArt 1.5",
+                  "value": "ImagineArt 1.5"
+                },
+                {
+                  "name": "Google Imagen 4",
+                  "value": "Google Imagen 4"
+                },
+                {
+                  "name": "Flux 2 Pro",
+                  "value": "Flux 2 Pro"
+                },
+                {
+                  "name": "Seedream 4.5",
+                  "value": "Seedream 4.5"
+                },
+                {
+                  "name": "Ideagram v3",
+                  "value": "Ideagram v3"
+                },
+                {
+                  "name": "Flux Schnell",
+                  "value": "Flux Schnell"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3472,
+        -320
+      ],
+      "id": "3249ce0a-4314-48eb-8e68-f4fd430c7e17",
+      "name": "Update Candidate Record to Done1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Is Upscale necessary?\nSeedream 4.5 can create images in 4k.\n\nFor other Images upscale needs to be done before storing image result",
+        "height": 400,
+        "width": 256,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -832,
+        -144
+      ],
+      "typeVersion": 1,
+      "id": "ec7fd2c2-4dc1-4ea0-bd8e-263d0e8d82b1",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search Candidate (Christmas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get linked prompt": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Candidate (Master Prompt Permutations)": {
+      "main": [
+        [
+          {
+            "node": "Get linked prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get linked prompt1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect IDs": {
+      "main": [
+        [
+          {
+            "node": "Upscale Necessary?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Candidate (Christmas)": {
+      "main": [
+        [
+          {
+            "node": "Get linked prompt1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file": {
+      "main": [
+        [
+          {
+            "node": "Convert to Base64 (IMG)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Status": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Convert binary PNG to JPG (93%)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upscale Necessary?": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Filename": {
+      "main": [
+        [
+          {
+            "node": "Meta Data Photo Analyze API (Embed Picture)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary PNG to JPG (93%)": {
+      "main": [
+        [
+          {
+            "node": "Set Filename",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Convert binary to JPG (70%) Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta Data Photo Analyze API (Embed Picture)": {
+      "main": [
+        [
+          {
+            "node": "Set Filename Cloudflare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Filename Cloudflare": {
+      "main": [
+        [
+          {
+            "node": "Upload to final/",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to final/": {
+      "main": [
+        [
+          {
+            "node": "Save URL in Finalists Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save URL in Finalists Table": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary to JPG (70%) Preview": {
+      "main": [
+        [
+          {
+            "node": "Convert Preview to Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload Preview to Finalists Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to Base64 (IMG)": {
+      "main": [
+        [
+          {
+            "node": "Upscale SeedVR2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Preview to Base64": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Upscale SeedVR2": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup Upscale for Testing": {
+      "main": [
+        []
+      ]
+    },
+    "Upload Preview to Finalists Record": {
+      "main": [
+        [
+          {
+            "node": "Update Candidate Record to Done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Update Candidate Record to Done": {
+      "main": [
+        []
+      ]
+    },
+    "Meta Data Photo Analyze API (Embed Picture) RAW": {
+      "main": [
+        [
+          {
+            "node": "Set Filename Cloudflare1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Filename RAW": {
+      "main": [
+        [
+          {
+            "node": "Meta Data Photo Analyze API (Embed Picture) RAW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "Set Filename RAW",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Convert binary to JPG (70%) Preview1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to final/1": {
+      "main": [
+        [
+          {
+            "node": "Save URL in Finalists Table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Filename Cloudflare1": {
+      "main": [
+        [
+          {
+            "node": "Upload to final/1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary to JPG (70%) Preview1": {
+      "main": [
+        [
+          {
+            "node": "Convert Preview to Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Preview to Finalists Record1": {
+      "main": [
+        [
+          {
+            "node": "Update Candidate Record to Done1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Upload Preview to Finalists Record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save URL in Finalists Table1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Convert Preview to Base": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d051041c-ebd4-4e99-99c1-ce8725dc66e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "0SnXpJaRGHa5FybC",
+  "tags": []
+}

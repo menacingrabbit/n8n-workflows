@@ -1,0 +1,1403 @@
+{
+  "name": "IMAGE | Add Previews to Prompts (Christmas)",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloHf2BMwkeD4QaW",
+          "mode": "list",
+          "cachedResultName": "05_Staging",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbloHf2BMwkeD4QaW"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Search records').item.json.id }}",
+            "Status": "Preview"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Raw Components",
+              "displayName": "Raw Components",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Final Prompt",
+              "displayName": "Final Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                },
+                {
+                  "name": "Preview",
+                  "value": "Preview"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachments",
+              "displayName": "Attachments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Erstellt",
+              "displayName": "Erstellt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1792,
+        -48
+      ],
+      "id": "f87c4d5e-6d9a-488c-a39c-ada885bbdd5f",
+      "name": "Create a new Prompt Record",
+      "retryOnFail": true,
+      "executeOnce": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/appDbJpweNuDTjOZC/{{ $('Code in JavaScript #4').first().json.id }}/Attachments/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contentType",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "file",
+              "value": "={{ $('Convert JPG to base64').item.json.data }}"
+            },
+            {
+              "name": "filename",
+              "value": "=z-image-turbo-{{ JSON.stringify($('Placeholder-4').item.json.input.prompt).substring(1,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2368,
+        64
+      ],
+      "id": "692b22d7-be72-4070-a6ca-32938a9c6d32",
+      "name": "Upload Image to new Prompt Record",
+      "retryOnFail": false,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "BhlAG9cjW9DMRGeD",
+          "name": "Airtable Bearer AuthAccount"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Image Upload\nUpload JPG to Airtable to save disk space. Convert base64 PNG (from Gemini Output) to binary PNG, \nthen to JPG 95% Quality, back to base64 for Upload to Airtable",
+        "height": 288,
+        "width": 1552,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        976,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "251105ad-2f74-4704-a49c-f1981d6bb01d",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "amount": 0.5
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3072,
+        368
+      ],
+      "id": "8b14e913-5425-415b-8d3c-4fc10138ad80",
+      "name": "Wait a bit (Airtable API Restriction)",
+      "webhookId": "cac51449-ea23-4511-92b4-5291f49887a8"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        80
+      ],
+      "id": "9fca0ae8-4417-43df-b168-c28802b7ae97",
+      "name": "Convert JPG to base64"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        32
+      ],
+      "id": "eb6cf497-f24c-4fb7-b312-bc4aeac62ff8",
+      "name": "Get Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Image Generation Z-Image Fast\nCreate Images for each given prompt AND for given SampleCount",
+        "height": 288,
+        "width": 1184,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -256,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "8246ecbc-0959-4454-9f12-b7f867ad21ad",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        32
+      ],
+      "id": "9b22ea92-c9d1-4f76-ac11-494eaf34b96b",
+      "name": "Placeholder-4"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the JSON string into an object\nconst filesArray = $input.all();\n\nconsole.log(\"Debug:\");\nconsole.log(filesArray);\n\n// Map the array to the desired structure\nconst transformedArray = filesArray.map(file => ({\n  url: file.json.webContentLink,\n  filename: file.json.name\n}));\n\n// console.log(transformedArray);\n\nreturn transformedArray;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        336
+      ],
+      "id": "e089ed08-e9eb-47b8-9b78-08e258e9433c",
+      "name": "Code in JavaScript #1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return {\n  \"sampleCountIndex\": 0,\n  \"index\": 0,\n  \"promptIndex\": 0\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        336
+      ],
+      "id": "63a07cf2-97e8-4c82-b501-e99d675889d7",
+      "name": "Code in JavaScript #2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        800,
+        368
+      ],
+      "id": "1163c558-b8e3-4f25-b804-87de5fc7c786",
+      "name": "Placeholder-7"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Error",
+            "Remark": "=Rejected: {{ $json.error }}",
+            "id": "={{ $('Search records').item.json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "To review",
+                  "value": "To review"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2224,
+        368
+      ],
+      "id": "ad25c220-9514-4a55-ba79-b57f11f7535e",
+      "name": "Save Prompt with Error",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f357a810-61a4-47b6-9557-b6e21f7ec1a5",
+              "leftValue": "={{ $('Generate Image Z-Image Fast').item.json.error.isEmpty() }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        32
+      ],
+      "id": "c4806f2c-8bba-4bf6-b620-c17cf0aaa562",
+      "name": "Contains Generation Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f357a810-61a4-47b6-9557-b6e21f7ec1a5",
+              "leftValue": "={{ $json.hasField('error') && $json.error.message.isNotEmpty() }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        32
+      ],
+      "id": "9f4f5a86-1d82-4b99-b518-84677c64f0e0",
+      "name": "Contains Service Error"
+    },
+    {
+      "parameters": {
+        "content": "## Skip current image and go to next (Error in creation, e.g. NSFW, Violence, ...)",
+        "height": 272,
+        "width": 528,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2000,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "0ce8d17c-fd13-409e-b403-0157e6f5869e",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        624,
+        32
+      ],
+      "id": "ba722af9-8c3f-4d6a-bc5a-e4bc08d3dafc",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "jsCode": "const url = $input.first().json.output\n\nreturn url.map(url => ({ \n  output: url,\n  prompt: $('Generate Image Z-Image Fast').first().json.input.prompt\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        336
+      ],
+      "id": "7763336f-c05d-41a1-8eb9-f13712e0d8c8",
+      "name": "Code in JavaScript #3"
+    },
+    {
+      "parameters": {
+        "jsCode": "return { 'json' : { id: $input.first().json.id } };\n// return { 'json' : { id: 'recNKYMvaTbK91y0C' } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1984,
+        -48
+      ],
+      "id": "6d4014f9-f282-4bba-99bb-3f7115b6c123",
+      "name": "Code in JavaScript #4"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2176,
+        64
+      ],
+      "id": "37c5a08b-0b1b-40f9-9509-a0b252c271b0",
+      "name": "Merge"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        48
+      ],
+      "id": "431dcd50-619e-4dad-b3ea-865c8f0ad6f1",
+      "name": "Placeholder-8"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Search records').item.json.id }}",
+            "Status": "Error",
+            "Remark": "Error during Preview Image Upload"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "To review",
+                  "value": "To review"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Generated",
+                  "value": "Generated"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                },
+                {
+                  "name": "Delete",
+                  "value": "Delete"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Table 2",
+              "displayName": "Table 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2768,
+        224
+      ],
+      "id": "94770ba4-cd51-41fb-b304-cba2ee8c74c1",
+      "name": "Log Error",
+      "retryOnFail": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        224
+      ],
+      "id": "ae5d170d-683d-4d9c-831f-c15a9f8a4d9c",
+      "name": "Collect Errors (if possible)"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 100,
+        "height": 100,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 80
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        32
+      ],
+      "id": "8798c355-a103-4adf-9748-237cd0f63dbd",
+      "name": "Convert binary PNG to JPG (85%)"
+    },
+    {
+      "parameters": {
+        "content": "## Backup\nJave JS code snippets for instpiration",
+        "height": 224,
+        "width": 640,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -48,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "2f3535b6-b692-45c1-be04-d488f8e69595",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1472,
+        176
+      ],
+      "id": "c3436bbd-a902-40de-ab32-f5b04e5a0010",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloHf2BMwkeD4QaW",
+          "mode": "list",
+          "cachedResultName": "05_Staging",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbloHf2BMwkeD4QaW"
+        },
+        "filterByFormula": "=OR({Status} = \"In progress\",{Status} = \"Approved\")",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -1168,
+        32
+      ],
+      "id": "7a6b08b3-219c-41a7-a6ac-0c877071bd4d",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1472,
+        -96
+      ],
+      "id": "6bc5a7d7-4e5a-402f-8d33-47778c42716e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54a3e25c-052a-4a92-a987-518de136c425",
+              "name": "aspectRatio",
+              "value": "3:4",
+              "type": "string"
+            },
+            {
+              "id": "5af80ebf-2142-4ecf-8246-c5325429360e",
+              "name": "numOutputs",
+              "value": "2",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -704,
+        32
+      ],
+      "id": "6f23f419-7c97-4ff5-b232-6b0352af9db9",
+      "name": "Set Parameters"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Error in Service"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -224
+      ],
+      "id": "fb9745bd-4ff2-402d-8460-7217bb4a3efe",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Search records').item.json['Final Prompt']) }},\n      \"go_fast\": false,\n      \"num_outputs\" : {{ $json.numOutputs }},\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -64,
+        -240
+      ],
+      "id": "57ff5e75-5996-44b1-8465-caa9bab063dc",
+      "name": "Generate Image Flux Schnell (Backup)",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/prunaai/z-image-turbo/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Search records').item.json['Final Prompt']) }},\n      \"width\": 768,\n      \"height\": 1024,\n      \"guidance_scale\": 0,\n      \"num_inference_steps\" : 16,\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -64,
+        32
+      ],
+      "id": "ff435651-7260-49af-80b7-1abbfdbde27c",
+      "name": "Generate Image Z-Image Fast",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// How many copies you want\nconst X = $input.first().json.numOutputs;  // or get from $json / $node[...] if needed\n\n// Get the single input item\nconst original = $input.item.json;\n\n// Build an array of new items\nconst output = [];\nfor (let i = 0; i < X; i++) {\n  output.push({\n    json: {\n      ...original,\n      copyIndex: i   // optional: helps distinguish items\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        32
+      ],
+      "id": "1700b640-b11d-48af-bf2c-cc1bc6c9dc20",
+      "name": "Duplicate Inputs X-times"
+    },
+    {
+      "parameters": {
+        "content": "## Ratio 3:4\n### 768 x 1024",
+        "height": 224,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -256,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "deab9f2f-b049-4cb0-a5a4-786ded81f975",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Create a new Prompt Record": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript #4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to new Prompt Record": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect Errors (if possible)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert JPG to base64": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Create a new Prompt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-4": {
+      "main": [
+        [
+          {
+            "node": "Convert binary PNG to JPG (85%)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-7": {
+      "main": [
+        [
+          {
+            "node": "Save Prompt with Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Prompt with Error": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contains Generation Error": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Placeholder-7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contains Service Error": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contains Generation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript #4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to new Prompt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-8": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Errors (if possible)": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary PNG to JPG (85%)": {
+      "main": [
+        [
+          {
+            "node": "Convert JPG to base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "Set Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Parameters": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Inputs X-times",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Z-Image Fast": {
+      "main": [
+        [
+          {
+            "node": "Contains Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Inputs X-times": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Z-Image Fast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ecafaae9-21e9-4806-857c-c6d5f431aedc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "vi5VHtE5gwRk4aQM",
+  "tags": []
+}

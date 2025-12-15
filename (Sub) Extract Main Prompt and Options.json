@@ -1,0 +1,304 @@
+{
+  "name": "(Sub) Extract Main Prompt and Options",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "menacingrabbit",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "prompts",
+          "mode": "list"
+        },
+        "filePath": "idea-to-prompts.txt",
+        "binaryPropertyName": "prompt",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -2048,
+        -432
+      ],
+      "id": "b19e15a2-2c9c-4b41-9720-12f7692debf1",
+      "name": "Get prompt from GitHub",
+      "webhookId": "a67b6c58-893c-4e23-98c1-296f9e5e4dce",
+      "credentials": {
+        "githubApi": {
+          "id": "vEYJE4oSdWRjUdhd",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "=prompt",
+        "destinationKey": "prompt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -1840,
+        -432
+      ],
+      "id": "a1b87555-286a-417a-9020-3f2a0feea9df",
+      "name": "Convert Prompt to JSON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "menacingrabbit",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "prompts",
+          "mode": "list"
+        },
+        "filePath": "hints-no-brands.txt",
+        "binaryPropertyName": "hints-no-brands",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -2032,
+        -16
+      ],
+      "id": "3c9cdaac-f525-4e53-9985-81d5804ca332",
+      "name": "Get no-brands-prompt",
+      "webhookId": "a67b6c58-893c-4e23-98c1-296f9e5e4dce",
+      "credentials": {
+        "githubApi": {
+          "id": "vEYJE4oSdWRjUdhd",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "=hints-no-brands",
+        "destinationKey": "hints-no-brands",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -1840,
+        -16
+      ],
+      "id": "1e1558ef-b18b-47e1-8afa-028f4c7c872e",
+      "name": "Convert no-brands to JSON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "=hints-add-style-extract",
+        "destinationKey": "hints-add-style-extract",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -1840,
+        -224
+      ],
+      "id": "050f9129-a906-4fd8-9d4b-ee3872cc36ff",
+      "name": "Convert add style to JSON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "menacingrabbit",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "prompts",
+          "mode": "list"
+        },
+        "filePath": "hints-add-style-extract.txt",
+        "binaryPropertyName": "hints-add-style-extract",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -2032,
+        -224
+      ],
+      "id": "4079da56-02b4-493a-9227-7fff1c193a17",
+      "name": "Get add-style-prompt",
+      "webhookId": "a67b6c58-893c-4e23-98c1-296f9e5e4dce",
+      "credentials": {
+        "githubApi": {
+          "id": "vEYJE4oSdWRjUdhd",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "67f176cf-7626-45c7-91f9-e5a65d469a2f",
+              "name": "prompt",
+              "value": "={{ $('Convert Prompt to JSON').first().json.prompt }}",
+              "type": "string"
+            },
+            {
+              "id": "c90698fd-ed50-4e6b-aeec-c9f42567187e",
+              "name": "hints-no-brands",
+              "value": "={{ $('Convert no-brands to JSON').first().json['hints-no-brands'] }}",
+              "type": "string"
+            },
+            {
+              "id": "68740d21-2364-4e4e-8db7-9c2bc142c7c1",
+              "name": "hints-add-style-extract",
+              "value": "={{ $('Convert add style to JSON').first().json['hints-add-style-extract'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1632,
+        -16
+      ],
+      "id": "2bd40f85-6813-4c78-8da2-9378744f758c",
+      "name": "Return"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "47338dda-3d09-46e6-a7ce-542e73ba1f58",
+      "typeVersion": 1.1,
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -2256,
+        -432
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get prompt from GitHub": {
+      "main": [
+        [
+          {
+            "node": "Convert Prompt to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Prompt to JSON": {
+      "main": [
+        [
+          {
+            "node": "Get add-style-prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get no-brands-prompt": {
+      "main": [
+        [
+          {
+            "node": "Convert no-brands to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert add style to JSON": {
+      "main": [
+        [
+          {
+            "node": "Get no-brands-prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get add-style-prompt": {
+      "main": [
+        [
+          {
+            "node": "Convert add style to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get prompt from GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert no-brands to JSON": {
+      "main": [
+        [
+          {
+            "node": "Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c994fb03-b629-4066-bd84-52faf68bf1d1",
+  "meta": {
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "HHWsobH8rJitzK3S",
+  "tags": [
+    {
+      "updatedAt": "2025-01-23T00:42:50.515Z",
+      "createdAt": "2025-01-23T00:42:50.515Z",
+      "id": "DX7LyhDGi3wzCAPH",
+      "name": "Utility"
+    }
+  ]
+}

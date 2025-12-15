@@ -1,0 +1,3600 @@
+{
+  "name": "PROMPT | Images to Prompts /w Preview Image Generation (Flux Schnell)",
+  "nodes": [
+    {
+      "parameters": {
+        "fieldToSplitOut": "predictions",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1904,
+        -912
+      ],
+      "id": "c0da5058-cdeb-46d9-9c19-059ceafc33f0",
+      "name": "Predictions from AI to base64 images"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"prompts\" : [\n{\n\"description\": \"A silhouetted figure of a person in business attire sits at a desk before a laptop in a dimly lit, modern office setting with large windows. The individual leans forward, head resting in one hand, conveying a sense of stress or contemplation. Natural backlight streams through the windows, casting soft shadows and highlighting the contours of the scene. A coffee mug and tablet lie on the desk, suggesting a workplace environment. The mood is somber and introspective, with a quiet, subdued atmosphere, and a strong sense of isolation.\"\n},\n{\n\"description\": \"In a contemporary office filled with natural light, a business professional sits alone at a desk, face obscured by their hand as they gaze down in apparent frustration. The backlit windows silhouette both the person and the open laptop, while other workspace items like a mug and tablet enhance the scene's realism. The subdued lighting and reflective posture evoke a mood of tension and solitude.\"\n}\n]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1008,
+        -496
+      ],
+      "id": "8bfc1497-3eae-453b-8a21-04b381075af6",
+      "name": "Multi Prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"instances\": [\n    {\n      \"prompt\": {{ JSON.stringify($('Image Prompts Separation').item.json.description) }} \n    }\n  ],\n  \"parameters\": {\n        \"outputMimeType\": \"image/jpeg\",\n        \"sampleCount\": {{ $json.sampleCount }},\n        \"personGeneration\": \"ALLOW_ADULT\",\n        \"aspectRatio\": {{ JSON.stringify($json.aspectRatio) }},\n        \"imageSize\": \"2K\"\n  }\n} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1904,
+        -752
+      ],
+      "id": "fec8b9f2-b925-4085-b7b3-8e5c4a131dcb",
+      "name": "Generate Image AI",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "formTitle": "Upload your Idea",
+        "formDescription": "Please present your idea and generate concepts of ai images out of it",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your image ",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".jpg, .jpeg, .png",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Aspect Ratio",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "16:9"
+                  },
+                  {
+                    "option": "3:2"
+                  },
+                  {
+                    "option": "3:4"
+                  },
+                  {
+                    "option": "9:16"
+                  },
+                  {
+                    "option": "1:1"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Options",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Do not allow Brands (e.g. Apple, Nike, DeLorean)"
+                  },
+                  {
+                    "option": "Add Style Extraction Prompt"
+                  },
+                  {
+                    "option": "Output Master Prompts"
+                  },
+                  {
+                    "option": "Output Prompt Only"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Master Permutation Prompts",
+              "fieldType": "number",
+              "placeholder": "1"
+            },
+            {
+              "fieldLabel": "Creative Reinterpretation Prompts",
+              "fieldType": "number",
+              "placeholder": "2"
+            },
+            {
+              "fieldLabel": "Creative Artistic Prompts",
+              "fieldType": "number",
+              "placeholder": "2"
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Submit"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -2800,
+        -224
+      ],
+      "id": "735838ac-3608-4cdb-b44e-50f9b2a8e5de",
+      "name": "Upload Image Form",
+      "webhookId": "8859bf24-d7af-49c6-95bb-f4b1ddfd4ed4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1392,
+        16
+      ],
+      "id": "4bdbdbf3-3604-4662-b87d-a744d9aae661",
+      "name": "Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "[ \n  { \"description\": \"prompt\" },\n  { \"description\": \"prompt\" }\n]"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1184,
+        16
+      ],
+      "id": "2c491dae-3b10-4349-9280-7b2c06d55d36",
+      "name": "JSON Format Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "43a37a7d-fbd6-4acc-aeae-9beb1634d996",
+              "name": "sampleCount",
+              "value": "2",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        32
+      ],
+      "id": "9a5274e3-7993-4280-9d9d-08f561e7e4c1",
+      "name": "Set Parameters"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "options": {
+          "binaryPropertyName": "prompts"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -1104,
+        -1248
+      ],
+      "id": "8d9588eb-a297-4ed1-a578-adc6ed27b4a0",
+      "name": "Select Text file with prompts",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -896,
+        -1248
+      ],
+      "id": "11fd25a3-33d9-41b0-a069-ed645f3dd9b5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2080,
+        -752
+      ],
+      "id": "40335686-5738-48e8-aa42-7b12f28bd16f",
+      "name": "Wait",
+      "webhookId": "2f5f8e6e-997f-430b-b741-5a9eeb91509e"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1680,
+        -848
+      ],
+      "id": "abc4dd9d-ca21-492e-a0df-53d9a6b395b6",
+      "name": "Loop Over all Prompts"
+    },
+    {
+      "parameters": {
+        "content": "### Attachments Upload\n\n{{ [{\"url\":$('Upload file').item.json.webContentLink,\"filename\":$json.filename}] }}",
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2944,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "211e6fbf-96ed-4f65-9fca-896d0d8acc8c",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "prompts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -496
+      ],
+      "id": "e420ebe1-f5d7-4cc2-a6cc-de450777d66c",
+      "name": "Image Prompts Separation1"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app4vYDqZjDbzSP97",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljAmoKCBGy1Wrwv",
+          "mode": "list",
+          "cachedResultName": "Prompts",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tbljAmoKCBGy1Wrwv"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Placeholder-4').item.json.input.prompt }}",
+            "Created At": "={{ $now }}",
+            "Assets": "={{ [] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Zu erledigen",
+                  "value": "Zu erledigen"
+                },
+                {
+                  "name": "In Arbeit",
+                  "value": "In Arbeit"
+                },
+                {
+                  "name": "Erledigt",
+                  "value": "Erledigt"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2880,
+        -32
+      ],
+      "id": "13de9fde-bd3e-4941-90e8-02e3a9384871",
+      "name": "Create a new Prompt Record",
+      "retryOnFail": true,
+      "executeOnce": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Connect for bypassing prompt generation and use predefined",
+        "height": 240,
+        "width": 592,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1072,
+        -576
+      ],
+      "typeVersion": 1,
+      "id": "6956f365-71d8-4cba-8011-2790570cc2a1",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/app4vYDqZjDbzSP97/{{ $('Code in JavaScript #4').first().json.id }}/Assets/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contentType",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "file",
+              "value": "={{ $('Convert JPG to base64').item.json.data }}"
+            },
+            {
+              "name": "filename",
+              "value": "=flux-schnell-{{ JSON.stringify($('Placeholder-4').item.json.input.prompt).substring(1,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3456,
+        80
+      ],
+      "id": "effa95ba-f287-48a9-b671-dadcd030f961",
+      "name": "Upload Image to new Prompt Record",
+      "retryOnFail": false,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "BhlAG9cjW9DMRGeD",
+          "name": "Airtable Bearer AuthAccount"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3888,
+        -480
+      ],
+      "id": "84e3a411-e2a3-401d-9a7b-b8c1506b86ad",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "content": "## Image Generation\nCreate Images for each given prompt AND for given SampleCount",
+        "height": 448,
+        "width": 704,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1600,
+        -992
+      ],
+      "typeVersion": 1,
+      "id": "d7f9648f-7a89-4683-b008-a5c8812e83b8",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Image Upload\nUpload JPG to Airtable to save disk space. Convert base64 PNG (from Gemini Output) to binary PNG, \nthen to JPG 95% Quality, back to base64 for Upload to Airtable",
+        "height": 288,
+        "width": 1552,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2064,
+        -48
+      ],
+      "typeVersion": 1,
+      "id": "abf162af-c8d0-45fd-8c20-3ddce7316ddc",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "amount": 0.5
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4144,
+        512
+      ],
+      "id": "f4819298-ce89-4c4a-8f8c-92ca409860f3",
+      "name": "Wait a bit (Airtable API Restriction)",
+      "webhookId": "da943cf2-a67f-4f37-89c3-232a8b253c19"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "=bytesBase64Encoded",
+        "options": {
+          "fileName": "=google-imagen4-{{ $now.format('yyyy-MM-dd-HHmmss-SSS') }}.png",
+          "mimeType": "={{ $json.mimeType }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2128,
+        -912
+      ],
+      "id": "6f30391a-de33-4cfe-8728-a11cf850fdda",
+      "name": "Convert to Binary Image"
+    },
+    {
+      "parameters": {
+        "content": "### filename pattern:\ngoogle-i4-{{ JSON.stringify($('Image Prompts Separation1').item.json.description).substring(1,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}.jpg",
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2656,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "ecba5856-8851-40ab-9eb0-183893a4449a",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        2656,
+        96
+      ],
+      "id": "e860ee4c-75ac-4048-ba46-ac5240add737",
+      "name": "Convert JPG to base64"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $json.description }}",
+            "Created At": "={{ $now }}",
+            "Status": "To review"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "To review",
+                  "value": "To review"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Generated",
+                  "value": "Generated"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                },
+                {
+                  "name": "Delete",
+                  "value": "Delete"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Table 2",
+              "displayName": "Table 2",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -640
+      ],
+      "id": "2ca85f63-a1fe-4db5-81aa-3419d294a35a",
+      "name": "Save Generated Prompts",
+      "notesInFlow": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1520,
+        16
+      ],
+      "id": "59e47913-0981-4e62-9e98-ea7bcf892b1c",
+      "name": "Google Gemini Flash Lite",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "93dc380d-50c0-46a6-b87b-ded2a2efc52d",
+              "name": "prompt",
+              "value": "={{ $('Call Extract Main Prompt and Options').first().json.prompt.replaceAll('NUMBER_CREATIVE', $('Upload Image Form').item.json['Creative Reinterpretation Prompts']).replaceAll('NUMBER_ARTISTIC', $('Upload Image Form').item.json['Creative Artistic Prompts']) }} \n\n",
+              "type": "string"
+            },
+            {
+              "id": "babe1209-efc2-4864-835b-d489541f5141",
+              "name": "prompts-only",
+              "value": "={{ $('Upload Image Form').item.json.Options.includes('Output Prompt Only') }}",
+              "type": "boolean"
+            },
+            {
+              "id": "2260b06a-6298-4b40-886a-3bd9cf420930",
+              "name": "hints-no-brands",
+              "value": "={{ $('Upload Image Form').item.json.Options.includes('Do not allow Brands (e.g. Apple, Nike, DeLorean)')? $('Call Extract Main Prompt and Options').first().json[\"hints-no-brands\"] : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b36fd627-defc-4d9f-8bc0-6a06e6f7ca21",
+              "name": "hints-add-style-extract",
+              "value": "={{ $('Upload Image Form').item.json.Options.includes('Add Style Extraction Prompt')? $('Call Extract Main Prompt and Options').first().json['hints-add-style-extract'] : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5348716-7163-4ce2-807d-89e1a1390e4c",
+              "name": "amount-creative-prompts",
+              "value": "={{ $('Upload Image Form').item.json['Creative Reinterpretation Prompts'] <= 0? 2 : $('Upload Image Form').item.json['Creative Reinterpretation Prompts'] }}",
+              "type": "number"
+            },
+            {
+              "id": "a9bbc5a0-100d-4c42-81c6-f570497a01b3",
+              "name": "amount-artistic-prompts",
+              "value": "={{ $('Upload Image Form').item.json['Creative Artistic Prompts'] <= 0? 2 : $('Upload Image Form').item.json['Creative Artistic Prompts'] }}",
+              "type": "number"
+            },
+            {
+              "id": "76efaa17-627f-4624-8f76-d95c125cedc0",
+              "name": "aspectRatio",
+              "value": "={{ $('Upload Image Form').item.json['Aspect Ratio'].isEmpty()? '3:4' : $('Upload Image Form').item.json['Aspect Ratio'] }}",
+              "type": "string"
+            },
+            {
+              "id": "90fe7c9c-9a2b-4b6c-8321-f0c344dd7875",
+              "name": "add-master-prompts",
+              "value": "={{ $('Upload Image Form').item.json.Options.includes('Output Master Prompts') }}",
+              "type": "boolean"
+            },
+            {
+              "id": "22027e40-4438-4de9-bbb8-29ced00fa17a",
+              "name": "amount-master-prompts",
+              "value": "={{ $('Upload Image Form').item.json['Master Permutation Prompts'] <= 0? 1 : $('Upload Image Form').item.json['Master Permutation Prompts'] }}",
+              "type": "number"
+            },
+            {
+              "id": "c7daa0a7-75e4-4628-b873-47594aadac8e",
+              "name": "errors",
+              "value": "={{ '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2208,
+        -224
+      ],
+      "id": "6b3bce7c-bfdb-4437-95d4-41a4a44a40b7",
+      "name": "Collect Options"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9e0a4783-ba59-4fde-873b-ddce1aabca0b",
+                    "leftValue": "={{ $('Image Prompts Separation').all().length }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "just-one"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Collect Options').item.json['prompts-only']}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "23f79327-183f-4308-b7fa-e0da846e70c6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "prompt-only"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -672,
+        -240
+      ],
+      "id": "2fbf142f-8339-4e20-b012-6e067c9d3865",
+      "name": "Switch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -784
+      ],
+      "id": "996838a0-9937-49b8-b41a-7c5175538403",
+      "name": "Placeholder-2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -640
+      ],
+      "id": "e59f3f28-f448-4ff2-8d00-91ec170e792c",
+      "name": "Placeholder-1"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app4vYDqZjDbzSP97",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Prompts",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $json.description }}",
+            "Created At": "={{ $now }}",
+            "Assets": "={{ [] }}",
+            "Status": "Fehler",
+            "Remark": "=Image could not processed: {{ $('Upload Image Form').item.json['Your image '].filename }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Zu erledigen",
+                  "value": "Zu erledigen"
+                },
+                {
+                  "name": "In Arbeit",
+                  "value": "In Arbeit"
+                },
+                {
+                  "name": "Genehmigt",
+                  "value": "Genehmigt"
+                },
+                {
+                  "name": "Abgelehnt",
+                  "value": "Abgelehnt"
+                },
+                {
+                  "name": "Fehler",
+                  "value": "Fehler"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assets",
+              "displayName": "Assets",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -784
+      ],
+      "id": "4c8a2da0-7558-4f57-8745-2ddc35d12f28",
+      "name": "Create Data with Error Remark",
+      "notesInFlow": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "notes": "Leave a note if there's no prompts"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "HHWsobH8rJitzK3S",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/HHWsobH8rJitzK3S",
+          "cachedResultName": "(Sub) Extract Main Prompt and Options"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -2400,
+        -224
+      ],
+      "name": "Call Extract Main Prompt and Options",
+      "id": "9573b9da-f834-43fb-8734-a3c55e26b0a2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -224
+      ],
+      "id": "b07ee3c5-7b9d-4450-bdcf-01e47f76bbf3",
+      "name": "Image Prompts Separation"
+    },
+    {
+      "parameters": {
+        "content": "[\n  {\n    \"description\": \"A cinematic, low-angle portrait of a young woman with dark, wavy hair and fair skin, looking upwards with a contemplative expression, her lips slightly parted and tinged with red. She wears a dark, textured high-neck garment. The composition features her in the foreground, with massive, architecturally distinct skyscrapers towering behind her, rendered in muted grey tones. The building on the left showcases grand arched entrances with soft, glowing amber lights creating bokeh effects, contrasting with the cool, overcast sky that dominates the upper frame. The lighting is diffused and dramatic, emphasizing the subtle highlights on her face and the grand scale of the urban environment, conveying a mood of profound reflection and aspiration in a vast city.\"\n  },\n  {\n    \"description\": \"Captured from a worm's-eye view, a thoughtful young woman with dark, flowing hair gazes skyward in a bustling metropolis. Her face, softly illuminated by the muted overhead light, stands out against the towering, out-of-focus grey edifices. Warm, indistinct lights gleam from the lower arches of a grand building on the left, providing a subtle counterpoint to the city's cool, expansive atmosphere.\"\n  },\n  {\n    \"description\": \"An upward-facing perspective reveals a young woman, her dark hair framing a wistful face, as she looks towards the cloudy sky amidst a backdrop of towering urban architecture. Dressed in dark attire, her profile is gently lit by the diffused light filtering down, while the distant, imposing skyscrapers and the luminous, blurred archways of a nearby building establish a sense of immense scale and quiet contemplation.\"\n  },\n  {\n    \"description\": \"Young woman gazing upwards in a grand city, dramatic light, urban skyscrapers, thoughtful mood.\"\n  },\n  {\n    \"description\": \"An impressionistic painting capturing the same young woman, now on a bustling Parisian street in the rain, her eyes reflecting the blurred lights of cafes as she glances upwards at the iconic Haussmannian architecture, the scene imbued with a melancholic yet romantic atmosphere.\"\n  },\n  {\n    \"description\": \"A vibrant, fantastical scene where the woman, now an intrepid explorer, stands at the base of colossal, ancient ruins overgrown with luminous alien flora, looking up at a sky filled with multiple moons, her expression a mix of wonder and determination as she seeks a hidden truth.\"\n  },\n  {\n    \"description\": \"From the perspective of a small child holding her hand, the young woman appears as a towering, protective figure, her gaze directed towards the distant, awe-inspiring peaks of a fantasy kingdom, the air crisp with the promise of adventure, all rendered in a whimsical, storybook illustration style.\"\n  },\n  {\n    \"description\": \"A dramatic, low-angle black and white portrait of a young woman with expressive features, her dark, textured hair contrasting sharply with the luminous highlights on her face. She looks upwards, her form silhouetted against the stark, imposing verticality of towering urban structures. The scene is defined by deep shadows and bright whites, emphasizing the architectural grandeur of the buildings, their sharp lines and repetitive window patterns creating a powerful sense of depth and scale. Soft, ethereal glows emanate from recessed archways in the foreground, forming blurry orbs of light against the surrounding darkness, all rendered in a rich grayscale palette to highlight textural details and tonal shifts.\"\n  },\n  {\n    \"description\": \"A dramatic, cinematic wide-angle shot, in the style of film noir, portraying the young woman under a single, harsh spotlight, her face a mask of subtle emotion as she looks up towards the vast, oppressive silhouette of a rain-slicked Gotham-esque skyscraper, emphasizing themes of mystery and urban struggle.\"\n  },\n  {\n    \"description\": \"An ethereal watercolor painting, capturing the delicate features of the young woman in soft, blending hues, her upward gaze framed by flowing brushstrokes that suggest the towering forms of distant city buildings, with dappled light filtering through a misty atmosphere, evoking a sense of dreamy tranquility.\"\n  }\n]"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        64
+      ],
+      "id": "247c320d-8251-4fea-986f-e4508113d32c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1888,
+        48
+      ],
+      "id": "f8db13d2-fe91-4c6d-8d0f-dc7685393e5f",
+      "name": "Get Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Image Prompts Separation').item.json.description) }},\n      \"go_fast\": false,\n      \"num_outputs\": {{ $('Set Parameters').item.json.sampleCount }},\n      \"aspect_ratio\": {{ JSON.stringify($('Collect Options').item.json.aspectRatio) }},\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1024,
+        48
+      ],
+      "id": "0a28576b-1ea0-4cc2-9102-4da490aba603",
+      "name": "Generate Image Flux Schnell",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        864,
+        -480
+      ],
+      "id": "b3a30fc6-2145-4c84-a95f-3b92575d43dc",
+      "name": "Placeholder-"
+    },
+    {
+      "parameters": {
+        "content": "## Image Generation Flux Schnell\nCreate Images for each given prompt AND for given SampleCount",
+        "height": 288,
+        "width": 1184,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        832,
+        -48
+      ],
+      "typeVersion": 1,
+      "id": "562a972a-93b2-4933-b644-7c78facdfc89",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        48
+      ],
+      "id": "fb3b3a32-7f3c-4bd3-aee1-cf12e2a27dc4",
+      "name": "Placeholder-4"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the JSON string into an object\nconst filesArray = $input.all();\n\nconsole.log(\"Debug:\");\nconsole.log(filesArray);\n\n// Map the array to the desired structure\nconst transformedArray = filesArray.map(file => ({\n  url: file.json.webContentLink,\n  filename: file.json.name\n}));\n\n// console.log(transformedArray);\n\nreturn transformedArray;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        352
+      ],
+      "id": "d78303ed-39cd-4e7b-8de6-c6b654b7454c",
+      "name": "Code in JavaScript #1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return {\n  \"sampleCountIndex\": 0,\n  \"index\": 0,\n  \"promptIndex\": 0\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        352
+      ],
+      "id": "fe5478dc-34ba-4459-9eaa-cbfffdd78af0",
+      "name": "Code in JavaScript #2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        32
+      ],
+      "id": "382b2339-8800-4bdd-989b-0c5718ebeae8",
+      "name": "Placeholder-3"
+    },
+    {
+      "parameters": {
+        "content": "## Backup Prompts",
+        "height": 416,
+        "width": 384,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3232,
+        -544
+      ],
+      "typeVersion": 1,
+      "id": "a1eec9ba-dd83-4975-8791-a26b657160b6",
+      "name": "Sticky Note11"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -944
+      ],
+      "id": "94ec942c-7775-47cd-a017-b47dca51e4c6",
+      "name": "Placeholder-6"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        864,
+        -784
+      ],
+      "id": "f7cf7c30-7f16-447f-a391-8608591e5240",
+      "name": "Finish-1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        864,
+        -640
+      ],
+      "id": "7746ddaa-1178-4883-9218-61262cd5a0b3",
+      "name": "Finish-2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        864,
+        -944
+      ],
+      "id": "1bcdcb72-5bd9-4193-bb25-2fe66804cb24",
+      "name": "Finish-3"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "=master-prompt",
+        "destinationKey": "master-prompt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        -1104,
+        -944
+      ],
+      "id": "77d0ef99-7d63-4cc9-b555-7bbd2e6dad13",
+      "name": "Convert Prompt to JSON",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "menacingrabbit",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "prompts",
+          "mode": "list"
+        },
+        "filePath": "idea-to-master-prompts.txt",
+        "binaryPropertyName": "master-prompt",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        -1280,
+        -944
+      ],
+      "id": "3f69e25f-8359-4849-8630-36c8f289273b",
+      "name": "Get master-prompt from GitHub",
+      "webhookId": "a67b6c58-893c-4e23-98c1-296f9e5e4dce",
+      "credentials": {
+        "githubApi": {
+          "id": "vEYJE4oSdWRjUdhd",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output.prompts",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -944
+      ],
+      "id": "317f6df0-61eb-401e-a281-60ca175a0bdd",
+      "name": "Master Prompts Separation"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl7zaFbzYeVUew92",
+          "mode": "list",
+          "cachedResultName": "Master Prompts Image",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tbl7zaFbzYeVUew92"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Todo",
+            "Master Prompt": "={{ $json.description }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created",
+              "displayName": "Created",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -944
+      ],
+      "id": "af958be3-a88c-400f-a0af-78bb5f2757e4",
+      "name": "Save Generated Master Prompts",
+      "notesInFlow": false,
+      "retryOnFail": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['master-prompt'].replaceAll('NUMBER_MASTER_PROMPTS', $('Collect Options').item.json[\"amount-master-prompts\"]) }}\n\nFor output, create a JSON structure that contains the created prompts. A \"prompts\" array that contains the prompts in \"description\":\"prompt\" key-value pairs. The structure is as follows:\n\n{\n  \"prompts\" : [ \n  { \n     \"description\" : \"prompt1\" \n  },\n  {\n     \"description\" : \"prompt2\"\n  } \n ]\n}",
+        "hasOutputParser": true,
+        "options": {
+          "passthroughBinaryImages": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -896,
+        -944
+      ],
+      "id": "9ed1bac7-d219-4b4d-8b67-8681493a97e1",
+      "name": "Generate Master Prompts",
+      "retryOnFail": true,
+      "notesInFlow": true,
+      "notes": "Try 3 times on failure. Sometimes Flash Output fails for dubious reasons"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -752
+      ],
+      "id": "5281f926-d09e-4c9e-af96-05afd607a969",
+      "name": "Google Gemini 2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\"prompts\" : [ \n  { \n     \"description\": \"prompt\" \n  }\n ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -752,
+        -752
+      ],
+      "id": "50e76fd6-7f16-4b1d-af6b-9161737d464c",
+      "name": "JSON Format Parser 2"
+    },
+    {
+      "parameters": {
+        "content": "## Pin this JSON to use sample output from AI Agent",
+        "height": 272,
+        "width": 384,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        -32
+      ],
+      "id": "6e9b3268-189b-4b93-adaf-634226eb6ec7",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $('Generate Image Prompts').item.json.output.prompts.toJsonString() }}",
+        "name": "=google-i4-prompts-{{ $now.format('yyyy-MM-dd-HHmmss') }}.txt",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "19fIguDyUHyqxzi4nz0y08abSkU8H52EF",
+          "mode": "list",
+          "cachedResultName": "Google AI Studio",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/19fIguDyUHyqxzi4nz0y08abSkU8H52EF"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        704,
+        320
+      ],
+      "id": "447dbd7f-c24c-474d-b510-f3797b42c157",
+      "name": "Upload all Prompts as JSON to Text File 1",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HfM7dxe7ANoe4M81",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        368,
+        32
+      ],
+      "id": "b6eb1356-65d0-4f5b-a1ab-6928386e0c59",
+      "name": "Loop Over all Prompts2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        -480
+      ],
+      "id": "3146af79-b819-4678-9dbe-370cff4e5b32",
+      "name": "Placeholder-5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        384
+      ],
+      "id": "09363845-d93d-4b55-8a3b-5dc564b6e4e0",
+      "name": "Placeholder-7"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Placeholder-7').item.json.input.prompt }}",
+            "Created At": "={{ $now }}",
+            "Status": "Fehler",
+            "Remark": "=Rejected: {{ $('Placeholder-7').item.error }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Zu erledigen",
+                  "value": "Zu erledigen"
+                },
+                {
+                  "name": "In Arbeit",
+                  "value": "In Arbeit"
+                },
+                {
+                  "name": "Genehmigt",
+                  "value": "Genehmigt"
+                },
+                {
+                  "name": "Abgelehnt",
+                  "value": "Abgelehnt"
+                },
+                {
+                  "name": "Fehler",
+                  "value": "Fehler"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3456,
+        384
+      ],
+      "id": "fe06b7eb-7764-4249-9a90-285b8dfe0538",
+      "name": "Save Prompt with Error",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f357a810-61a4-47b6-9557-b6e21f7ec1a5",
+              "leftValue": "={{ $json.body.error.isEmpty() }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1488,
+        64
+      ],
+      "id": "397039da-fcfc-4d36-9bef-8b393632ebed",
+      "name": "Contains Generation Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f357a810-61a4-47b6-9557-b6e21f7ec1a5",
+              "leftValue": "={{ $json.hasField('error') && $json.error.message.isNotEmpty() }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        48
+      ],
+      "id": "8a14b039-4e59-4984-8b23-15aa5d8dba59",
+      "name": "Contains Service Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "453c345c-5ac7-4f0c-9cbd-5beedc2a2a8e",
+              "leftValue": "={{ $json[\"add-master-prompts\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1520,
+        -928
+      ],
+      "id": "4a3d0167-7af1-4558-885a-84dba65ab371",
+      "name": "Add Master Prompt Selected"
+    },
+    {
+      "parameters": {
+        "content": "## Skip current image and go to next (Error in creation, e.g. NSFW, Violence, ...)",
+        "height": 256,
+        "width": 528,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3088,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "be971b7f-7950-484c-8c24-a579704ab640",
+      "name": "Sticky Note12"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1712,
+        48
+      ],
+      "id": "593ec452-2c43-4790-bd83-6872a3acc7d6",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "jsCode": "const url = $input.first().json.output\n\nreturn url.map(url => ({ \n  output: url,\n  prompt: $('Generate Image Flux Schnell').first().json.input.prompt\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        352
+      ],
+      "id": "21c1dc46-72c2-440c-8ce8-dc83559fe227",
+      "name": "Code in JavaScript #3"
+    },
+    {
+      "parameters": {
+        "jsCode": "return { 'json' : { id: $input.first().json.id } };\n// return { 'json' : { id: 'recNKYMvaTbK91y0C' } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3072,
+        -32
+      ],
+      "id": "79d3e015-fb34-4fa4-a091-834aca53932a",
+      "name": "Code in JavaScript #4"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3264,
+        80
+      ],
+      "id": "39caa255-d113-4005-80e3-1c38ea805918",
+      "name": "Merge"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3888,
+        64
+      ],
+      "id": "cf57192d-24c9-4379-ad21-49f5c5d491d4",
+      "name": "Placeholder-8"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine ",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblK4hRcdWsw9ZeSy",
+          "mode": "list",
+          "cachedResultName": "Error",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tblK4hRcdWsw9ZeSy"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Message": "Error Occured",
+            "Prompt": "={{ $('Placeholder-4').item.json.input.prompt }}",
+            "Datum": "={{ $now }}",
+            "Status": "Done"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datum",
+              "displayName": "Datum",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3856,
+        240
+      ],
+      "id": "f99ef171-61a6-4532-864c-df375f0f2d7e",
+      "name": "Log Error",
+      "retryOnFail": false,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3696,
+        240
+      ],
+      "id": "5261df29-1243-41ae-bec2-d737b9e835f7",
+      "name": "Collect Errors (if possible)"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}\nAdditional Instructions:\n{{ $json['hints-no-brands'] }} \n{{ $json['hints-add-style-extract'] }}\n\nFor output, create a JSON structure that contains the created prompts. You MUST follow the following format:\n\n###OUTPUT FORMAT###\n\n[ \n  { \"description\" : \"prompt\" },\n  { \"description\" : \"prompt\" }\n]",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -1344,
+        -224
+      ],
+      "id": "06e8e202-3317-477f-9c7e-92d0680f631b",
+      "name": "Generate Image Prompts",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 100,
+        "height": 100,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 80
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        48
+      ],
+      "id": "65655e2d-9788-4017-9647-b82a12651fc0",
+      "name": "Convert binary PNG to JPG (85%)"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "dataPropertyName": "Your_image_",
+        "width": 1536,
+        "height": 1536,
+        "resizeOption": "onlyIfLarger",
+        "options": {
+          "format": "jpeg",
+          "quality": 80
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        -2608,
+        -224
+      ],
+      "id": "3dbf93fe-1e34-4ae4-88f8-fba7a436058c",
+      "name": "Convert Image to JPG 80% 1536px"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+          "mode": "list",
+          "cachedResultName": "Promt Engine Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Image to Prompts Backup",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Image Prompts Separation').item.json.description }}",
+            "Created At": "={{ $now.format('yyyy-MM-dd-HH:mm:ss') }}",
+            "Status": "Prompts Only"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        -640
+      ],
+      "id": "05e5b2cd-ff7d-4c5f-a492-600b2c46885b",
+      "name": "Upload all Prompts to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uiQ599uDY53FlXhB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+          "mode": "list",
+          "cachedResultName": "Promt Engine Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Image to Prompts Backup",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Image Prompts Separation').item.json.description }}",
+            "Created At": "={{ $now.format('yyyy-MM-dd-HH:mm:ss') }}",
+            "Status": "Backup"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3472,
+        -480
+      ],
+      "id": "4adcc56c-5262-48d6-a51d-6eba994f6b92",
+      "name": "Backup all Prompts to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uiQ599uDY53FlXhB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+          "mode": "list",
+          "cachedResultName": "Promt Engine Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1649114799,
+          "mode": "list",
+          "cachedResultName": "Image to Master Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=1649114799"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Created At": "={{ $now.format('yyyy-MM-dd-HH:mm:ss') }}",
+            "Status": "Master Prompts",
+            "Master-Prompt": "={{ $('Placeholder-6').item.json.description }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Master-Prompt",
+              "displayName": "Master-Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        -944
+      ],
+      "id": "d2b4b5ac-c592-4741-92be-23253596c8a5",
+      "name": "Upload all Master Prompts to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uiQ599uDY53FlXhB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Backup\nSave prompts in Google Drive ",
+        "height": 224,
+        "width": 560,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        464,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "f1167b69-7a42-4a18-a7f2-a1acbdb9c6d8",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Backup\nJave JS code snippets for instpiration",
+        "height": 224,
+        "width": 640,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "874557c0-35a8-421f-a1dd-81508152586b",
+      "name": "Sticky Note10"
+    },
+    {
+      "parameters": {
+        "content": "## Backup Prompts",
+        "height": 544,
+        "width": 256,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        384,
+        -1008
+      ],
+      "typeVersion": 1,
+      "id": "750786d4-f2ab-4344-85c6-3429d57eaed4",
+      "name": "Sticky Note14"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+          "mode": "list",
+          "cachedResultName": "Promt Engine Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Image to Prompts Backup",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $('Image Prompts Separation').item.json.description }}",
+            "Created At": "={{ $now.format('yyyy-MM-dd-HH:mm:ss') }}",
+            "Status": "Backup",
+            "Remark": "Error generating Previews: "
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3472,
+        -320
+      ],
+      "id": "36182b4f-18ba-48a6-a0e0-3fd90bf1577d",
+      "name": "Backup all Prompts to Sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uiQ599uDY53FlXhB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1920,
+        -320
+      ],
+      "id": "98fab233-776b-44d5-ae96-966bc3f419c6",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3888,
+        -320
+      ],
+      "id": "74438e08-0ad3-415a-aa79-325d0ac63a78",
+      "name": "Placeholder-10"
+    },
+    {
+      "parameters": {
+        "content": "### On Error - save and backup the prompts",
+        "height": 176,
+        "width": 368,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1744,
+        -352
+      ],
+      "id": "47e8ac74-da0c-4258-9a6a-7cc2d8edee0e",
+      "name": "Sticky Note15"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK/tblHTIoSyOfSIrk42"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Prompt": "={{ $json.description }}",
+            "Created At": "={{ $now }}",
+            "Status": "Error",
+            "Remark": "=Error Occured while generating Previews: {{ $('Upload Image Form').item.json['Your image '].filename }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Options",
+              "displayName": "Options",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "To review",
+                  "value": "To review"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Master Prompt",
+              "displayName": "Master Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Remark",
+              "displayName": "Remark",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3296,
+        -320
+      ],
+      "id": "7d04c7e4-3d87-43d2-9e3b-51d293881cff",
+      "name": "Backup Data with Error Remark",
+      "notesInFlow": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "notes": "Leave a note if there's no prompts"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -336
+      ],
+      "id": "02701602-d484-4d5d-aa6d-7308dfd8bc87",
+      "name": "Placeholder-9"
+    },
+    {
+      "parameters": {
+        "errorType": "errorObject",
+        "errorObject": "={{ $('Contains Service Error').item.json.error  }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        4160,
+        -320
+      ],
+      "id": "26ee1c60-ca4d-4273-90b0-b6e359002f3a",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $now }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -1296,
+        160
+      ],
+      "id": "5c97dbf4-54dc-4afc-8f01-71d2b0c6eb98",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Predictions from AI to base64 images": {
+      "main": [
+        [
+          {
+            "node": "Convert to Binary Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Multi Prompt": {
+      "main": [
+        [
+          {
+            "node": "Image Prompts Separation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image AI": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image Form": {
+      "main": [
+        [
+          {
+            "node": "Convert Image to JPG 80% 1536px",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Image Prompts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Format Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Image Prompts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Parameters": {
+      "main": [
+        [
+          {
+            "node": "Loop Over all Prompts2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Placeholder-9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Text file with prompts": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over all Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over all Prompts": {
+      "main": [
+        [
+          {
+            "node": "Predictions from AI to base64 images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a new Prompt Record": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript #4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to new Prompt Record": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect Errors (if possible)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait a bit (Airtable API Restriction)": {
+      "main": [
+        [
+          {
+            "node": "Loop Over all Prompts2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Prompts Separation1": {
+      "main": [
+        []
+      ]
+    },
+    "Convert to Binary Image": {
+      "main": [
+        []
+      ]
+    },
+    "Convert JPG to base64": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Create a new Prompt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Generated Prompts": {
+      "main": [
+        [
+          {
+            "node": "Upload all Prompts to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Flash Lite": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Collect Options": {
+      "main": [
+        [
+          {
+            "node": "Add Master Prompt Selected",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Image Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Placeholder-1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Placeholder-3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-1": {
+      "main": [
+        [
+          {
+            "node": "Save Generated Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-2": {
+      "main": [
+        [
+          {
+            "node": "Create Data with Error Remark",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Data with Error Remark": {
+      "main": [
+        [
+          {
+            "node": "Finish-1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Extract Main Prompt and Options": {
+      "main": [
+        [
+          {
+            "node": "Collect Options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Prompts Separation": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Flux Schnell": {
+      "main": [
+        [
+          {
+            "node": "Contains Service Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Placeholder-": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-4": {
+      "main": [
+        [
+          {
+            "node": "Convert binary PNG to JPG (85%)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript #1": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript #2": {
+      "main": [
+        []
+      ]
+    },
+    "Placeholder-3": {
+      "main": [
+        [
+          {
+            "node": "Set Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-6": {
+      "main": [
+        [
+          {
+            "node": "Save Generated Master Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Prompt to JSON": {
+      "main": [
+        [
+          {
+            "node": "Generate Master Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get master-prompt from GitHub": {
+      "main": [
+        [
+          {
+            "node": "Convert Prompt to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Master Prompts Separation": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Generated Master Prompts": {
+      "main": [
+        [
+          {
+            "node": "Upload all Master Prompts to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Master Prompts": {
+      "main": [
+        [
+          {
+            "node": "Master Prompts Separation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini 2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Master Prompts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Format Parser 2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Master Prompts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload all Prompts as JSON to Text File 1": {
+      "main": [
+        []
+      ]
+    },
+    "Loop Over all Prompts2": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image Flux Schnell",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-5": {
+      "main": [
+        [
+          {
+            "node": "Backup all Prompts to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-7": {
+      "main": [
+        [
+          {
+            "node": "Save Prompt with Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Prompt with Error": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contains Generation Error": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Placeholder-7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contains Service Error": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Contains Generation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Master Prompt Selected": {
+      "main": [
+        [
+          {
+            "node": "Get master-prompt from GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript #3": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript #4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to new Prompt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-8": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Errors (if possible)": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Prompts": {
+      "main": [
+        [
+          {
+            "node": "Image Prompts Separation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary PNG to JPG (85%)": {
+      "main": [
+        [
+          {
+            "node": "Convert JPG to base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Image to JPG 80% 1536px": {
+      "main": [
+        [
+          {
+            "node": "Call Extract Main Prompt and Options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload all Prompts to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Finish-2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup all Prompts to Sheet": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload all Master Prompts to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Finish-3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup all Prompts to Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Backup Data with Error Remark",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup Data with Error Remark": {
+      "main": [
+        [
+          {
+            "node": "Backup all Prompts to Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-9": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-10": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Generate Image Prompts",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "2oJ8sZ9DyPTHjPaZ"
+  },
+  "versionId": "ca6cece4-3016-4b3e-8b35-6e027a4a191d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "AImbPls8YljuNxuF",
+  "tags": []
+}

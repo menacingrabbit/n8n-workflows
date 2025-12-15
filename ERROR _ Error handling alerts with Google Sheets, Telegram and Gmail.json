@@ -1,0 +1,363 @@
+{
+  "name": "ERROR | Error handling alerts with Google Sheets, Telegram and Gmail",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7ab670c8-33e6-46e2-9065-e014f3371071",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "position": [
+        -176,
+        240
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+          "mode": "list",
+          "cachedResultName": "Promt Engine Prompts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1907086125,
+          "mode": "list",
+          "cachedResultName": "Error",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=1907086125"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Created At": "={{ $now.format('yyyy-MM-dd HH:mm:ss') }}",
+            "Error Message": "={{ $json.execution.error.message }}",
+            "Workflow": "={{ $json.execution.url }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Error Message",
+              "displayName": "Error Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Workflow",
+              "displayName": "Workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "947ac7fa-f41d-4f1f-bae4-66d6d3383c18",
+      "name": "Log error",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        48,
+        128
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uiQ599uDY53FlXhB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0e3ef75e-b4d9-489a-b45b-ca0b994756a7",
+              "name": "telegramChatID",
+              "type": "string",
+              "value": "411177681"
+            },
+            {
+              "id": "6e354af6-dd5e-4200-99ef-7856129d782e",
+              "name": "toEmail",
+              "type": "string",
+              "value": "sigmatix.web@gmail.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1144c5cb-8d15-4150-accf-41a37eec1489",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        48,
+        336
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.telegramChatID }}",
+        "text": "=Error occured.\n\nInformation\n----------------------\nError Message:\n{{ $('Error Trigger').item.json.execution.error.message }}\n\nWorkflow:\n{{ $('Error Trigger').item.json.workflow.name }}\n\nWorkflow URL:\n{{ $('Error Trigger').item.json.execution.url }}",
+        "additionalFields": {}
+      },
+      "id": "be65317f-a2d3-4d76-a93a-19393ea803e8",
+      "name": "Notify in channel",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        272,
+        336
+      ],
+      "webhookId": "41264c12-622c-45c1-badd-1e0834773b7f",
+      "typeVersion": 1.2,
+      "credentials": {
+        "telegramApi": {
+          "id": "pWXLHxXPnyDQs86y",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.toEmail }}",
+        "subject": "=🐛 Error in \"{{ $('Error Trigger').item.json.workflow.name }}\"",
+        "message": "={{ $json.result.text }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "n8n Error Tracker"
+        }
+      },
+      "id": "6cf9792e-44e2-4338-9d26-fb9c7f512006",
+      "name": "Send email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        512,
+        336
+      ],
+      "webhookId": "38f55ad5-84b6-4232-927f-fa0c24e23bd7",
+      "typeVersion": 2.1
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n## Update fields \n- Set your Telegram chat id to get notified in a channel \n- Insert the recipient's email",
+        "height": 320
+      },
+      "id": "4de7c3f6-894b-475f-860e-b7520e8958f9",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        320
+      ],
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Error Trigger": [
+      {
+        "json": {
+          "execution": {
+            "id": "8241",
+            "url": "https://n8n-nhezi-u27542.vm.elestio.app/workflow/gh0zKwk8htnFMGYT/executions/8241",
+            "error": {
+              "level": "warning",
+              "tags": {},
+              "timestamp": 1765597199038,
+              "context": {},
+              "functionality": "regular",
+              "name": "NodeApiError",
+              "node": {
+                "parameters": {
+                  "preBuiltAgentsCalloutGoogleSheets": "",
+                  "authentication": "oAuth2",
+                  "resource": "sheet",
+                  "operation": "append",
+                  "documentId": {
+                    "__rl": true,
+                    "value": "1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ",
+                    "mode": "list",
+                    "cachedResultName": "Promt Engine Prompts",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit?usp=drivesdk"
+                  },
+                  "sheetName": {
+                    "__rl": true,
+                    "value": 1255920806,
+                    "mode": "list",
+                    "cachedResultName": "Master Prompts Permutations",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DqWetj8asXIZA27Zy5-NwPONOavj2miD2PNbq2yzoRQ/edit#gid=1255920806"
+                  },
+                  "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                      "Prompt": "={{ $('Image Prompts Separation').item.json.description }}",
+                      "Master Prompt": "={{ $('Upload Master Prompt Form').item.json['Master Prompt'] }}",
+                      "Created At": "={{ $now.format('yyyy-MM-dd-HH:mm:ss') }}",
+                      "Status": "Backup"
+                    },
+                    "matchingColumns": [],
+                    "schema": [
+                      {
+                        "id": "Prompt",
+                        "displayName": "Prompt",
+                        "required": false,
+                        "defaultMatch": false,
+                        "display": true,
+                        "type": "string",
+                        "canBeUsedToMatch": true
+                      },
+                      {
+                        "id": "Master Prompt",
+                        "displayName": "Master Prompt",
+                        "required": false,
+                        "defaultMatch": false,
+                        "display": true,
+                        "type": "string",
+                        "canBeUsedToMatch": true
+                      },
+                      {
+                        "id": "Created At",
+                        "displayName": "Created At",
+                        "required": false,
+                        "defaultMatch": false,
+                        "display": true,
+                        "type": "string",
+                        "canBeUsedToMatch": true
+                      },
+                      {
+                        "id": "Status",
+                        "displayName": "Status",
+                        "required": false,
+                        "defaultMatch": false,
+                        "display": true,
+                        "type": "string",
+                        "canBeUsedToMatch": true
+                      },
+                      {
+                        "id": "Remark",
+                        "displayName": "Remark",
+                        "required": false,
+                        "defaultMatch": false,
+                        "display": true,
+                        "type": "string",
+                        "canBeUsedToMatch": true,
+                        "removed": false
+                      }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                  },
+                  "options": {}
+                },
+                "type": "n8n-nodes-base.googleSheets",
+                "typeVersion": 4.7,
+                "position": [
+                  1744,
+                  -304
+                ],
+                "id": "be7faa61-b90c-42f0-b2ee-c09a86804544",
+                "name": "Backup all Prompts to Sheet-1",
+                "credentials": {
+                  "googleSheetsOAuth2Api": {
+                    "id": "uiQ599uDY53FlXhB",
+                    "name": "Google Sheets account"
+                  }
+                }
+              },
+              "messages": [
+                "The provided authorization grant (e.g., authorization code, resource owner credentials) or refresh token is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client."
+              ],
+              "httpCode": "EAUTH",
+              "message": "The provided authorization grant (e.g., authorization code, resource owner credentials) or refresh token is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.",
+              "stack": "NodeApiError: The provided authorization grant (e.g., authorization code, resource owner credentials) or refresh token is invalid, expired, revoked, does not match the redirection URI used in the authorization request, or was issued to another client.\n    at ExecuteContext.apiRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file+packages+nodes-base_@aws-sdk+credential-providers@3.808.0_asn1.js@5_8da18263ca0574b0db58d4fefd8173ce/node_modules/n8n-nodes-base/nodes/Google/Sheet/v2/transport/index.ts:78:9)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at GoogleSheet.spreadsheetGetSheet (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file+packages+nodes-base_@aws-sdk+credential-providers@3.808.0_asn1.js@5_8da18263ca0574b0db58d4fefd8173ce/node_modules/n8n-nodes-base/nodes/Google/Sheet/v2/helpers/GoogleSheet.ts:129:21)\n    at ExecuteContext.router (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file+packages+nodes-base_@aws-sdk+credential-providers@3.808.0_asn1.js@5_8da18263ca0574b0db58d4fefd8173ce/node_modules/n8n-nodes-base/nodes/Google/Sheet/v2/actions/router.ts:43:20)\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file+packages+nodes-base_@aws-sdk+credential-providers@3.808.0_asn1.js@5_8da18263ca0574b0db58d4fefd8173ce/node_modules/n8n-nodes-base/nodes/Google/Sheet/v2/GoogleSheetsV2.node.ts:30:10)\n    at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_@opentelemetry+api@1.9.0_@opentelemetry+sdk-trace-base@1.30_08b575bec2313d5d8a4cc75358971443/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1074:8)\n    at WorkflowExecute.runNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_@opentelemetry+api@1.9.0_@opentelemetry+sdk-trace-base@1.30_08b575bec2313d5d8a4cc75358971443/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1255:11)\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_@opentelemetry+api@1.9.0_@opentelemetry+sdk-trace-base@1.30_08b575bec2313d5d8a4cc75358971443/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1691:27\n    at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file+packages+core_@opentelemetry+api@1.9.0_@opentelemetry+sdk-trace-base@1.30_08b575bec2313d5d8a4cc75358971443/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2307:11"
+            },
+            "lastNodeExecuted": "Backup all Prompts to Sheet-1",
+            "mode": "webhook",
+            "executionContext": {
+              "version": 1,
+              "establishedAt": 1765597058214,
+              "source": "webhook"
+            }
+          },
+          "workflow": {
+            "id": "gh0zKwk8htnFMGYT",
+            "name": "PROMPT | Master Prompt Permutations  /w Preview Image Generation (Flux Schnell)"
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Notify in channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify in channel": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c1635ce3-b4ba-494d-a8a2-b2ca04f35cf0",
+  "meta": {
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "2oJ8sZ9DyPTHjPaZ",
+  "tags": [
+    {
+      "updatedAt": "2025-01-23T00:42:50.515Z",
+      "createdAt": "2025-01-23T00:42:50.515Z",
+      "id": "DX7LyhDGi3wzCAPH",
+      "name": "Utility"
+    }
+  ]
+}

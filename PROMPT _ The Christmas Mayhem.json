@@ -1,0 +1,624 @@
+{
+  "name": "PROMPT | The Christmas Mayhem",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        -144
+      ],
+      "id": "6bd09c23-f30d-4a3a-b47d-3d0854bfe78c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWvZA9g3juqLOR5",
+          "mode": "list",
+          "cachedResultName": "01_Subject",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tblWvZA9g3juqLOR5"
+        },
+        "filterByFormula": "={ID}={{Math.floor((Math.random()*632))}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "19793c14-bf23-4292-9932-29536f5354f4",
+      "name": "Find random Subject",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblBXDkr2mHVNKEoI",
+          "mode": "list",
+          "cachedResultName": "02_Contexts",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tblBXDkr2mHVNKEoI"
+        },
+        "filterByFormula": "=FIND(\"{{ $('Find random Subject').item.json.Category }}\", {Compatible With} )",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        128,
+        0
+      ],
+      "id": "4ece4c2c-c62f-406d-9407-d9880eaa5073",
+      "name": "Get all Compatible With",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst randomNr = Math.random()*$input.all().length+1;\nconst output = $input.all().at(Math.floor(randomNr))\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        0
+      ],
+      "id": "d9592a5e-7452-4127-83c1-bec6f7f9a8d1",
+      "name": "Get random Compatible With"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl60FNactlzmSeIw",
+          "mode": "list",
+          "cachedResultName": "03_Styles",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl60FNactlzmSeIw"
+        },
+        "filterByFormula": "={ID}={{Math.floor((Math.random()*51))}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        544,
+        0
+      ],
+      "id": "7dbad34b-a170-4a13-b572-e7171776217c",
+      "name": "Find random Style",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblM7XJk4Tm6XfeAB",
+          "mode": "list",
+          "cachedResultName": "04_Typography",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tblM7XJk4Tm6XfeAB"
+        },
+        "filterByFormula": "={ID}={{Math.floor((Math.random()*32))}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1152,
+        -96
+      ],
+      "id": "ba008ff5-fdc3-4675-b562-a8627a8c0a63",
+      "name": "Find random Text",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Task: You will receive raw components: [Style], [Subject], [Context], and optionally [Text].\nCombine them into a single, high-quality, descriptive image prompt.\n\nGuidelines:\nStructure: [Medium/Style Description] of [Subject] [Action/Context]. [Lighting & Atmosphere]. [Technical Specs].\n\nDetail: elaborate slightly on the subject to make it vivid (e.g., change \"Dog\" to \"Golden Retriever puppy with a red ribbon\").\n\nText: If [Text] is provided, ensure the prompt says: \"...featuring the text '[Text]' written in [appropriate medium for the scene]...\"\n\nRequirements:\n- Stock Safety: Do NOT use brand names, public figures, or copyrighted characters.\n- Christmas Theme: The result has to be Christmas related or at least referral to the Christmas theme.\n- Painting is no Photography: Do not combine painting styles with \"high quality stock photography\" in your prompt.\n\nAspect Ratio: Do NOT include aspect ratios (e.g., --ar 16:9), focusing only on visual description.\n\nInput:\nStyle: {{ $('Find random Style').item.json['Style Name'] }} and {{ $('Find random Style').item.json['Visual Notes'] }}\nSubject: {{ $('Find random Subject').item.json.Subject }}\nContext: {{ $('Get random Compatible With').item.json['Context Description'] }}\nText: {{ $('Map TextOutput').item.json.textOutput }}\n\nFinaly evaluate your created prompt for:\n- its commercial value on Stock Agency Websites\n- potential success\n- usefulness that might attract customers\n- makes it sense at all, especially its contents and composition?\n\nUse a Scale from 0.0 (not useful at all) to 10.0 (money maker all time favorite with exceptional need). Only output a score, no message or reasoning.\n\n\nOutput JSON-Format\n{ \n    output: generated prompt,\n    evaluation: evaluated score\n}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert AI Prompt Engineer for Stock Photography."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1664,
+        128
+      ],
+      "id": "714cd84a-086b-479e-bf4f-052c5ea3fc20",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        336
+      ],
+      "id": "452ec114-f212-45d5-b1fe-055a2c88c45e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ee33b95-e652-4383-9751-1fc42db7da13",
+              "leftValue": "={{ $json.chanceOfText }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        0
+      ],
+      "id": "0c98dca4-0f25-42b4-bfb8-f2ada9030d4d",
+      "name": "RND() less 20 then add Text"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "59d5b866-518c-4998-8bee-06f8a7c5f1f6",
+              "name": "textOutput",
+              "value": "={{ $('Chance of Text').item.json.chanceOfText <= 20? $('Find random Text').item.json['Text Content'] : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1488,
+        128
+      ],
+      "id": "394da141-1281-4b1b-adf9-7a5f1eaf4152",
+      "name": "Map TextOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "59d5b866-518c-4998-8bee-06f8a7c5f1f6",
+              "name": "chanceOfText",
+              "value": "={{ Math.floor(Math.random()*100) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        0
+      ],
+      "id": "78f6ed66-2df5-4221-8beb-4293b05a085c",
+      "name": "Chance of Text"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloHf2BMwkeD4QaW",
+          "mode": "list",
+          "cachedResultName": "05_Staging",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbloHf2BMwkeD4QaW"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Final Prompt": "={{ $json.output.output }}",
+            "Status": "In progress",
+            "Raw Components": "=Pillar: \"{{ $('Find random Subject').item.json.Pillar }}\" Subject: \"{{ $('Find random Subject').item.json.Subject }}\" Compatible With \"{{ $('Get random Compatible With').item.json['Context Description'] }}\" Style: \"{{ $('Find random Style').item.json['Style Name'] }}\" Text: \"{{ $('Map TextOutput').item.json.textOutput }}\"",
+            "Evaluation": "={{ $json.output.evaluation }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Raw Components",
+              "displayName": "Raw Components",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Final Prompt",
+              "displayName": "Final Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                },
+                {
+                  "name": "Preview",
+                  "value": "Preview"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachments",
+              "displayName": "Attachments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Evaluation",
+              "displayName": "Evaluation",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Erstellt",
+              "displayName": "Erstellt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2016,
+        128
+      ],
+      "id": "34fc8eab-7347-4451-bc80-515ba07a7387",
+      "name": "Save Prompt",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        96
+      ],
+      "id": "d8050273-bfdf-48f8-919b-866bb18ca9dc",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{ \n    \"output\": \"generated prompt\",\n    \"evaluation\": \"evaluated score\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1840,
+        336
+      ],
+      "id": "4f72bbf3-edfa-4385-9862-3de891ac82c9",
+      "name": "Structured Output Parser"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Find random Subject",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find random Subject": {
+      "main": [
+        [
+          {
+            "node": "Get all Compatible With",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all Compatible With": {
+      "main": [
+        [
+          {
+            "node": "Get random Compatible With",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get random Compatible With": {
+      "main": [
+        [
+          {
+            "node": "Find random Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find random Style": {
+      "main": [
+        [
+          {
+            "node": "Chance of Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find random Text": {
+      "main": [
+        [
+          {
+            "node": "Map TextOutput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RND() less 20 then add Text": {
+      "main": [
+        [
+          {
+            "node": "Find random Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Map TextOutput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map TextOutput": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chance of Text": {
+      "main": [
+        [
+          {
+            "node": "RND() less 20 then add Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Save Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find random Subject",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "df077d41-b648-474a-9cd0-a4351480de86",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "cnjouBh3P2CjjHek",
+  "tags": []
+}

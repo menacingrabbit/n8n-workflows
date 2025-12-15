@@ -1,0 +1,3090 @@
+{
+  "name": "IMAGE | Image Generation APIs",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://content.airtable.com/v0/{{ $('Collect IDs').item.json.BaseId }}/{{ $json.id }}/Preview Image/uploadAttachment",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contentType",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "file",
+              "value": "={{ $('Convert JPG to base64').item.json.data }}"
+            },
+            {
+              "name": "filename",
+              "value": "={{ $('Set Model Used').item.json.modelUsed.toLowerCase().replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}-{{ JSON.stringify($('Collect IDs').item.json.prompt.item.json.Prompt.toLowerCase()).substring(1,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}.jpg"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        528
+      ],
+      "id": "6e3b0484-191c-4bbb-a1e9-8cd2e80e08a9",
+      "name": "Upload Image to new Prompt Record",
+      "retryOnFail": false,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "szbH7VU6kCog88ju",
+          "name": "Credentials Basic Auth Test"
+        },
+        "httpBearerAuth": {
+          "id": "BhlAG9cjW9DMRGeD",
+          "name": "Airtable Bearer AuthAccount"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Create Preview Version from Original\nUpload Preview JPG to Airtable to save disk space. Convert base64 PNG (from Output) to binary PNG,  \nthen to JPG 85% Quality, back to base64 for Upload to Airtable",
+        "height": 288,
+        "width": 704,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1904,
+        272
+      ],
+      "typeVersion": 1,
+      "id": "b6b93d77-d8a6-4609-9683-b5f296dbed90",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "amount": 0.5
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3344,
+        432
+      ],
+      "id": "0ca3ea0d-fe6b-42a3-ae5b-e433320ae69c",
+      "name": "Wait a bit (Airtable API Restriction)",
+      "webhookId": "8b44e34d-b8ef-4c60-8eb7-7d30a1f9205d"
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        400
+      ],
+      "id": "949a0f46-0aa5-4374-9c43-04d0baf56056",
+      "name": "Convert JPG to base64"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.output }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1392,
+        544
+      ],
+      "id": "425fd72d-2a5c-498e-9e7e-8a2e9a05d275",
+      "name": "Get Image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"go_fast\": false,\n      \"num_outputs\" : 1,\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        160
+      ],
+      "id": "21966bb4-ffab-4f81-a773-02aa65fdde45",
+      "name": "Generate Image Flux Schnell",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4000,
+        768
+      ],
+      "id": "852c0d89-0536-4390-b781-f77912f7acc1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -4000,
+        1072
+      ],
+      "id": "55bc8dfe-70e9-4658-a9b9-388208b19949",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54a3e25c-052a-4a92-a987-518de136c425",
+              "name": "aspectRatio",
+              "value": "3:4",
+              "type": "string"
+            },
+            {
+              "id": "5af80ebf-2142-4ecf-8246-c5325429360e",
+              "name": "numOutputs",
+              "value": "1",
+              "type": "string"
+            },
+            {
+              "id": "ddfb1e48-2a35-4675-9951-65ef6ff6d481",
+              "name": "modelUsedXX",
+              "value": "={{ (() => {\n  switch ($json.highest_score_model) {\n    case \"flux_2_pro\":\n      return 'Flux 2 Pro';\n    break;\n    case \"seedream_4_0\":\n      return 'Seedream 4.5';\n    case \"imagineart_1_5\":\n      return 'ImagineArt 1.5';\n    case \"seedream_4_0\":\n      return 'Seedream 4';\n    case \"ideogram_v3\":\n      return 'Ideogram v3';\n    case \"google_imagen_4\":\n      return 'Google Imagen 4';\n    default:\n      return 'Default Model';\n  }\n})() }}",
+              "type": "string"
+            },
+            {
+              "id": "d4ad9206-d937-47b2-93fc-16b7dff9e984",
+              "name": "aspectRatios",
+              "value": "={{ [\"3:4\", \"4:3\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "6c5545eb-4ae2-485c-92d7-52eb29be01e9",
+              "name": "numOutputsImagine",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "0cf89d70-08f2-4f3f-beb3-6c4d865b016e",
+              "name": "numOutputsHighQuality",
+              "value": 1,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1184,
+        608
+      ],
+      "id": "76d4b227-c8c4-4fb7-9193-d05d16631bf3",
+      "name": "Set Parameters"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblHTIoSyOfSIrk42",
+          "mode": "list",
+          "cachedResultName": "Generated Text Prompts",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK/tblHTIoSyOfSIrk42"
+        },
+        "filterByFormula": "=OR({Status} = \"To review\",{Status} = \"Approved\")",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3616,
+        624
+      ],
+      "id": "fcaedfa0-5f1b-4ab3-9c97-a914d0ba620c",
+      "name": "Search records (Idea-to-Prompt Prompt Only)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Replicate APIs",
+        "height": 1088,
+        "width": 352,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        96
+      ],
+      "typeVersion": 1,
+      "id": "cb68de5b-bcdb-400c-875d-7a3bfe233bd3",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "ai-stock-assets",
+        "fileName": "={{ $json.fileKey }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        688
+      ],
+      "id": "4ee021af-6ca9-46e0-a0b0-085331e32035",
+      "name": "Upload a file",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ddfb1e48-2a35-4675-9951-65ef6ff6d481",
+              "name": "fileKey",
+              "value": "=candidates/{{ $('Set Model Used').item.json.modelUsed.toLowerCase().replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}-{{ JSON.stringify($('Collect IDs').item.json.prompt.toLowerCase()).substring(1,74).replaceSpecialChars().replace(/[^a-zA-Z0-9]+/g,'_') }}_{{ $now.format('yyyy-MM-dd-HHmmss') }}-{{ $itemIndex }}.jpg",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2016,
+        688
+      ],
+      "id": "c563a0c6-5db4-47c5-b997-5b6695fba71b",
+      "name": "Set File Key"
+    },
+    {
+      "parameters": {
+        "content": "## Upload Original to Cloudflare Bucket\nAnd update Airtable",
+        "height": 272,
+        "width": 976,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1776,
+        592
+      ],
+      "typeVersion": 1,
+      "id": "a1d84492-9856-4a0f-bfa4-849a38b32ceb",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        832,
+        544
+      ],
+      "id": "427662a6-d7c8-4e3f-a05f-6707dfe5f302",
+      "name": "Placeholder-4"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1984,
+        400
+      ],
+      "id": "a31a7283-82d2-401a-8605-0cfeb3afee27",
+      "name": "Placeholder-1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3344,
+        624
+      ],
+      "id": "34039ce8-6f6a-43a0-b0ae-86d58f612c28",
+      "name": "Placeholder-8"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2896,
+        528
+      ],
+      "id": "cb9c3bd2-f9c2-49ac-916e-41041d622543",
+      "name": "Merge",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-2-pro/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"resolution\" : \"2 MP\",\n      \"num_outputs\" : 1,\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"safety_tolerance\": 5,\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        336
+      ],
+      "id": "f5e300dd-cd03-4a9a-929d-94637665b958",
+      "name": "Generate Image Flux 2 Pro",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.modelToExecute }}",
+                    "rightValue": "Flux Schnell",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "add69c70-30b0-4cf7-a4b4-93db690403e9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Flux Schnell"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7d7d8397-ff08-424f-8905-6264329eb497",
+                    "leftValue": "={{ $json.modelUsed }}",
+                    "rightValue": "Flux 2 Pro",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Flux 2 Pro"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f4ee04a9-d30e-4b3b-9368-8105fc6fb83c",
+                    "leftValue": "={{ $json.modelUsed }}",
+                    "rightValue": "ImagineArt 1.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ImagineArt"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dce1f5f9-79e1-417b-9b9d-8204a3aa671d",
+                    "leftValue": "={{ $json.modelUsed }}",
+                    "rightValue": "Seedream 4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Seedream 4"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 0
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -672,
+        288
+      ],
+      "id": "ca86206b-5973-4a65-9edb-0946a49899b0",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={  \"input\":\n    {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }}},\n  \"version\": \"02b6f05baa75ebf549fed54d776822bd228a1ee81c6511e58f35fe1b8c0e9be7\"\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        1008
+      ],
+      "id": "c25bb5f6-e5d1-411a-9d7e-f0e6929726d4",
+      "name": "Generate Image ImagineArt 1.5",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 100,
+        "height": 100,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 95
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        688
+      ],
+      "id": "0dd206e6-7923-42bf-9db7-32b65f8af6d7",
+      "name": "Convert binary PNG to JPG (95%)"
+    },
+    {
+      "parameters": {
+        "operation": "resize",
+        "width": 50,
+        "height": 50,
+        "resizeOption": "percent",
+        "options": {
+          "format": "jpeg",
+          "quality": 70
+        }
+      },
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        400
+      ],
+      "id": "d0afe7d9-0b15-4b5a-8505-a273548148d1",
+      "name": "Convert binary PNG to JPG (70%) - Resolution 50%"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return { 'json' : { output : $input.item.json.output  } };\n// return { 'json' : { id: 'recNKYMvaTbK91y0C' } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        544
+      ],
+      "id": "67534121-6891-44c9-908e-82bc55b5b298",
+      "name": "Extract correct Output URLs"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "output",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        544
+      ],
+      "id": "6b6e4ac8-9f5b-41bf-90d6-9b6d7d5ab5b5",
+      "name": "Split to different outputs"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// How many copies you want\nconst X = $input.first().json.numOutputs;  // or get from $json / $node[...] if needed\n\n// Get the single input item\nconst original = $input.item.json;\n\n// Build an array of new items\nconst output = [];\nfor (let i = 0; i < X; i++) {\n  output.push({\n    json: {\n      ...original,\n      copyIndex: i   // optional: helps distinguish items\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        608
+      ],
+      "id": "ba970e72-1c45-476f-9cf0-cda7ef5cd745",
+      "name": "Duplicate Inputs X-times"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.BaseId }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.TableId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "S3 URL": "={{ $('Set File Key').item.json.fileKey }}",
+            "Prompt": "={{ [$('Collect IDs').item.json.RecordId] }}",
+            "Status": "Pending",
+            "Model Used": "={{ $('Set Model Used').item.json.modelUsed }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "S3 URL",
+              "displayName": "S3 URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Final Prompt (from Prompt)",
+              "displayName": "Final Prompt (from Prompt)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Reject",
+                  "value": "Reject"
+                },
+                {
+                  "name": "Upscale & Publish",
+                  "value": "Upscale & Publish"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Model Used",
+              "displayName": "Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "ImagineArt 1.5",
+                  "value": "ImagineArt 1.5"
+                },
+                {
+                  "name": "Google Imagen 4",
+                  "value": "Google Imagen 4"
+                },
+                {
+                  "name": "Flux 2 Pro",
+                  "value": "Flux 2 Pro"
+                },
+                {
+                  "name": "Seedream 4.5",
+                  "value": "Seedream 4.5"
+                },
+                {
+                  "name": "Ideagram v3",
+                  "value": "Ideagram v3"
+                },
+                {
+                  "name": "Flux Schnell",
+                  "value": "Flux Schnell"
+                },
+                {
+                  "name": "Default Model",
+                  "value": "Default Model"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2592,
+        672
+      ],
+      "id": "a1dcad2a-53f9-411a-b670-97460e92cf35",
+      "name": "Create record with FileKey URL",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// This Function node takes the selected item and\n// outputs a minimal JSON for downstream services.\n\nreturn items.map(item => {\n  const j = item.json;\n  \n  const output = {\n    chosen_model: j.chosen_model,\n    reason: j.reason,\n    category: j.category,\n    tags: j.tags || [],\n    // Optional: include the analysis in case you want it downstream\n    analysis: {\n      content_type: j.content_type,\n      text_required: j.text_required,\n      realism_level: j.realism_level,\n      nsfw_soft: j.nsfw_soft,\n      prompt_complexity: j.prompt_complexity,\n      cost_sensitivity: j.cost_sensitivity,\n      notes: j.notes,\n    },\n  // Optional: full scores for logging / debugging\n  models: j.models || [],\n  };\n  \n  return { json: output };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1568,
+        608
+      ],
+      "id": "cb54bff7-3085-4103-8ea0-2c105c0245aa",
+      "name": "Output Node"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This Function node expects one item with a models array in item.json\n// It outputs one item with chosen_model, reason, category, tags, and the models array.\n\nreturn items.map(item => {\n  const a = item.json;\n  const models = Array.isArray(a.models) ? a.models : [];\n  \n  if (models.length === 0) {\n    return {\n      json: {\n        error: 'No models provided for selection',\n      },\n    };\n  }\n  \n  const contentType = a.content_type || 'photo_lifestyle';\n  const textRequired = !!a.text_required;\n  const realismLevel = a.realism_level || 'realistic_but_stylized';\n  \n  // Find max score\n  let bestScore = Number.NEGATIVE_INFINITY;\n  models.forEach(m => {\n    if (typeof m.score === 'number' && m.score > bestScore) {\n      bestScore = m.score;\n    }\n  });\n  \n  // Candidates within 1 point of best\n  const candidates = models.filter(m => m.score >= bestScore - 1);\n  \n  const pickByPreference = (preferredOrder) => {\n    for (const key of preferredOrder) {\n      const found = candidates.find(m => m.name === key);\n    if (found) return found;\n    }\n    \n    // Fallback: highest score in candidates\n    return candidates.sort((a, b) => b.score - a.score);\n  };\n  \n  let chosen;\n  \n  if (textRequired) {\n  // Text-heavy: prefer Imagen 4 -> Ideogram -> Flux -> ImagineArt -> Seedream\n    chosen = pickByPreference([\n      'google_imagen_4',\n      'ideogram_v3',\n      'flux_2_pro',\n      'imagineart_1_5',\n      'seedream_4_0',\n    ]);\n  } else if (realismLevel === 'hyperreal_stock') {\n    chosen = pickByPreference([\n      'imagineart_1_5',   // cheapest + top realism\n      'google_imagen_4',  // strong realism, premium\n      'flux_2_pro',       // only if clearly better\n      'seedream_4_0',\n      'ideogram_v3',\n    ]);\n  } else if (\n    contentType === 'illustration_vintage' ||\n    contentType === 'illustration_handdrawn' ||\n    contentType === 'anime'\n  ) {\n    chosen = pickByPreference([\n      'seedream_4_0',\n      'flux_2_pro',\n      'google_imagen_4',\n      'imagineart_1_5',\n      'ideogram_v3',\n    ]);\n  } else {\n    // Generic photoreal / mixed\n    chosen = pickByPreference([\n      'imagineart_1_5',   // now default go-to (cost + quality)\n      'flux_2_pro',       // premium backup\n      'google_imagen_4',\n      'seedream_4_0',\n      'ideogram_v3',\n    ]);\n  }\n  \n  if (!chosen) {\n  // Hard fallback: highest score overall\n    chosen = models.sort((a, b) => b.score - a.score);\n  }\n  \n  // Build high-level reason and tags\n  const tags = new Set(chosen.tags || []);\n  \n  // Category tag\n  tags.add(contentType);\n  \n  if (textRequired) tags.add('text_critical');\n  if (realismLevel === 'hyperreal_stock') tags.add('stock');\n  if (realismLevel === 'stylized_illustration') tags.add('stylized');\n  \n  let reasonParts = [];\n  \n  switch (contentType) {\n    case 'photo_portrait':\n      reasonParts.push('photoreal portrait');\n    break;\n    case 'photo_product':\n      reasonParts.push('product image');\n    break;\n    case 'photo_lifestyle':\n      reasonParts.push('lifestyle stock photo');\n    break;\n    case 'landscape_architecture':\n      reasonParts.push('landscape/architecture image');\n    break;\n    case 'graphic_design':\n      reasonParts.push('graphic design layout');\n    break;\n    case 'poster_thumbnail':\n      reasonParts.push('poster/thumbnail design');\n    break;\n    case 'logo_branding':\n      reasonParts.push('logo/branding task');\n    break;\n    case 'illustration_vintage':\n      reasonParts.push('vintage illustration');\n    break;\n    case 'illustration_handdrawn':\n      reasonParts.push('hand-drawn style illustration');\n    break;\n    case 'anime':\n      reasonParts.push('anime-style illustration');\n    break;\n    default:\n      reasonParts.push('general image');\n  }\n  \n  if (textRequired) {\n    reasonParts.push('with important typography');\n  }\n  \n  if (realismLevel === 'hyperreal_stock') {\n    reasonParts.push('requiring hyperreal stock quality');\n  } else if (realismLevel === 'stylized_illustration') {\n    reasonParts.push('with stylized/illustrative look');\n  }\n  \n  const reason = `Chosen ${chosen.name} for ${reasonParts.join(', ')}.`;\n  \n  return {\n    json: {\n      ...a,\n      chosen_model: chosen.name,\n      reason,\n      category: contentType,\n      tags: Array.from(tags),\n      models,\n    },\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1760,
+        608
+      ],
+      "id": "16992d75-cc96-470c-8e80-aa054fb40457",
+      "name": "Selection Node"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Max Score Model Node - Finds model with highest score, handles ties\nreturn items.map(item => {\n  const data = item.json;\n  const models = Array.isArray(data.models) ? data.models : [];\n\n  if (models.length === 0) {\n    return {\n      json: {\n        error: 'No models array found',\n        highest_score_model: null\n      }\n    };\n  }\n\n  // Find max score\n  let maxScore = Number.NEGATIVE_INFINITY;\n  models.forEach(m => {\n    if (typeof m.score === 'number' && m.score > maxScore) {\n      maxScore = m.score;\n    }\n  });\n\n  // Get all models with max score (for tie detection)\n  const topModels = models.filter(m => m.score === maxScore);\n\n  let highestScoreModel;\n\n  if (topModels.length === 1) {\n    // Single winner\n    highestScoreModel = topModels[0];\n  } else {\n    // Tie! Use your preferred order\n    const preferenceOrder = [\n      'flux_2_pro',      // Your default go-to\n      'imagineart_1_5',  // Best realism\n      'google_imagen_4', // Text + realism\n      'seedream_4_0',    // Stylized\n      'ideogram_v3'      // Text specialist, costly\n    ];\n\n    for (let i = 0; i < preferenceOrder.length; i++) {\n      const preferred = preferenceOrder[i];\n      const winner = topModels.find(m => m.name === preferred);\n      if (winner) {\n        highestScoreModel = winner;\n        break;\n      }\n    }\n\n    // Fallback if none in preference order (shouldn't happen)\n    if (!highestScoreModel) {\n      highestScoreModel = topModels[0];\n    }\n  }\n\n  return {\n    json: {\n      // Core output\n      highest_score_model: highestScoreModel.name,\n      highest_score: maxScore,\n      tie_count: topModels.length,\n      \n      // Full winner details\n      winner_details: highestScoreModel,\n      \n      // For verification/comparison\n      all_top_models: topModels,\n      all_models: models\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1392,
+        608
+      ],
+      "id": "d4220f51-5951-4081-aa6a-b7f1ec3b1938",
+      "name": "Max Score Model"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "Flux Schnell",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "add69c70-30b0-4cf7-a4b4-93db690403e9"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Flux Schnell"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7d7d8397-ff08-424f-8905-6264329eb497",
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "flux_2_pro",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Flux 2 Pro"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dce1f5f9-79e1-417b-9b9d-8204a3aa671d",
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "seedream_4_0",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Seedream 4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "401b153a-2efa-43fa-ad61-2be27f3589f5",
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "ideogram_v3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ideagram v3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8e18e5ec-6199-4ee1-98c1-90229fd6cf4b",
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "google_imagen_4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Google Imagen 4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f4ee04a9-d30e-4b3b-9368-8105fc6fb83c",
+                    "leftValue": "={{ $('Max Score Model').item.json.highest_score_model }}",
+                    "rightValue": "imagineart_1_5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ImagineArt"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -672,
+        528
+      ],
+      "id": "1f75abc7-84e0-446b-bf6f-c72baa71190e",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df6352da-536b-46af-995b-f68f549cd8e5",
+              "name": "modelUsed",
+              "value": "ImagineArt 1.5",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        1040
+      ],
+      "id": "3d2647d0-18a2-4189-91fe-f291d069b3b1",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.replicate.com/v1/predictions/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        576
+      ],
+      "id": "0e96d3b0-162e-417d-abef-7428046aeaec",
+      "name": "Get Status",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        592,
+        720
+      ],
+      "id": "8d9e7402-0a8c-4613-9a17-8b3705a4f339",
+      "name": "Wait",
+      "webhookId": "bbd28cad-2d78-4fd7-941c-b77ec2afe693"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Get Status').item.json.status }}",
+                    "rightValue": "succeeded",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "add3bd71-d038-4967-ba59-1240a2686fe8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Success"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "681c7eb3-c907-4413-915c-175428f45c5b",
+                    "leftValue": "={{ $('Get Status').item.json.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Failed"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        416,
+        560
+      ],
+      "id": "e3780ed1-d587-4d22-9902-175b3873a800",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "content": "## Poll Status until Complete",
+        "height": 432,
+        "width": 640
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        128,
+        496
+      ],
+      "typeVersion": 1,
+      "id": "0020adc1-ea88-4461-968d-7028df39d169",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6da33213-af46-42b0-afd3-a7f798443844",
+              "leftValue": "={{ $json.error.includes('sensitive')||$json.error.includes('NSFW') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "38a973c4-35de-4b64-8e5a-c4381e1d4081",
+              "leftValue": false,
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        704
+      ],
+      "id": "74c3248c-7e2d-4f12-bff8-1cb926edf2f9",
+      "name": "Rejected because of NSFW"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Error in Service"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        704
+      ],
+      "id": "096d753a-33fd-47df-b09e-204b76fd6888",
+      "name": "Stop and Error1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.BaseId }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $('Collect IDs').item.json.TableSourceId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Collect IDs').item.json.RecordId }}",
+            "Status": "Generated"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Raw Components",
+              "displayName": "Raw Components",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Final Prompt",
+              "displayName": "Final Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Todo",
+                  "value": "Todo"
+                },
+                {
+                  "name": "In progress",
+                  "value": "In progress"
+                },
+                {
+                  "name": "Preview",
+                  "value": "Preview"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Generated",
+                  "value": "Generated"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachments",
+              "displayName": "Attachments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Evaluation",
+              "displayName": "Evaluation",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Prompt Candidates",
+              "displayName": "Prompt Candidates",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3552,
+        432
+      ],
+      "id": "99f26462-bb31-45a0-8fb9-9c2b7e836dbb",
+      "name": "Update with new Status",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app4vYDqZjDbzSP97",
+          "mode": "list",
+          "cachedResultName": "Prompting Results",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljAmoKCBGy1Wrwv",
+          "mode": "list",
+          "cachedResultName": "Prompts with Preview",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tbljAmoKCBGy1Wrwv"
+        },
+        "filterByFormula": "=OR({Status} = \"In Arbeit\",{Status} = \"Genehmigt\")",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3616,
+        400
+      ],
+      "id": "d447f66f-7288-4580-b867-380beb2247c1",
+      "name": "Search records (Idea-to-Prompt)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "=appBvVOCZKGXxukZK",
+              "type": "string"
+            },
+            {
+              "id": "80e56d85-564f-4a63-856b-7d1def8d0132",
+              "name": "Table-Source-Id",
+              "value": "=tblHTIoSyOfSIrk42",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "=tbljzZrGWXvnbgqWD",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cb79755b-ecbf-49c4-b187-855d3ab26887",
+              "name": "prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3216,
+        624
+      ],
+      "id": "5dc2ab27-cd3c-4c48-94fb-9b01adcf6d29",
+      "name": "Extract and Set IDs (Text Prompt Only)"
+    },
+    {
+      "parameters": {
+        "content": "## Base IDs and Table IDs\n### Prompting Results (Text Only)\nBaseId: appBvVOCZKGXxukZK\nTableId: tbljzZrGWXvnbgqWD (candidate)\nTableId: tblHTIoSyOfSIrk42 (source)\n\n### Prompting Results\nBaseId: app4vYDqZjDbzSP97\nTableId: tblhDdCvXmlwJ6T8O (candidate)\nTableId: tbljAmoKCBGy1Wrwv (source)\n\n### Prompt Engine Master Prompts and Permutations\nBaseId: appLcMR5LVuuSMCJS\nTableId: tbllixa3DRkVsGexs (candidates)\nTableId: tblYlBgyOKPUHmnjr (source)\n\n### Prompt Engine Category to Prompts\nBaseId: appTIPyFzO6qy6jsQ\nTableId: tbl3Q800ZjbDSEKob (candidates)\nTableId: tblFPnTzLvgILXxkB (source)\n\n### Christmas Mayhem\nBaseId: appDbJpweNuDTjOZC\nTableId: tbl4vsnpFvPtyn4tD (candidates)\nTableId: tbloHf2BMwkeD4QaW (source)",
+        "height": 608,
+        "width": 416
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3584,
+        -480
+      ],
+      "typeVersion": 1,
+      "id": "7db4b98a-3cb3-474c-ad20-67195827aef2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "={{ $json.BaseId }}",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "={{ $json.TableId }}",
+              "type": "string"
+            },
+            {
+              "id": "e19d1923-190b-4709-90aa-f858039edd2d",
+              "name": "TableSourceId",
+              "value": "={{ $json['Table-Source-Id'] }}",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.RecordId }}",
+              "type": "string"
+            },
+            {
+              "id": "9a3c881c-3453-4aa6-8c4e-e1621da37f2a",
+              "name": "prompt",
+              "value": "={{ $json.prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2752,
+        624
+      ],
+      "id": "a0f5b0a4-0db6-4975-95dd-e9dd53d193b3",
+      "name": "Collect IDs"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "=app4vYDqZjDbzSP97",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "=tblhDdCvXmlwJ6T8O",
+              "type": "string"
+            },
+            {
+              "id": "afe8ef64-6b7a-4133-af47-0f69581c7c82",
+              "name": "Table-Source-Id",
+              "value": "tbljAmoKCBGy1Wrwv",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cb79755b-ecbf-49c4-b187-855d3ab26887",
+              "name": "prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3216,
+        400
+      ],
+      "id": "a6341db2-6345-4109-9236-397a40841c74",
+      "name": "Extract and Set IDs (Idea-To-Prompts)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 'items' contains the input items from the previous node\n// This Function node will output one item with a models array.\n\nreturn $input.all().map(item => {\n  const a = item.json;\n\n  const contentType = a.content_type || 'photo_lifestyle';\n  const textRequired = !!a.text_required;\n  const realismLevel = a.realism_level || 'realistic_but_stylized';\n  const nsfwSoft = !!a.nsfw_soft;\n  const promptComplexity = a.prompt_complexity || 'simple';\n  const costSensitivity = a.cost_sensitivity || 'normal';\n\n  // Base scores\n    const models = {\n    flux_2_pro: {\n      name: 'flux_2_pro',\n      score: 2,   // expensive\n      tags: [],\n    },\n    imagineart_1_5: {\n      name: 'imagineart_1_5',\n      score: 4,   // cheapest + photoreal\n      tags: [],\n    },\n    google_imagen_4: {\n      name: 'google_imagen_4',\n      score: 2.5, // strong but not cheap\n      tags: [],\n    },\n    seedream_4_0: {\n      name: 'seedream_4_0',\n      score: 3,   // mid-priced, flexible\n      tags: [],\n    },\n    ideogram_v3: {\n      name: 'ideogram_v3',\n      score: 1,   // keep as specialist\n      tags: [],\n    },\n  };\n  \n// Helper uses plain JS (no TS typing)\n  function addScore(modelKey, delta, tag) {\n    const model = models[modelKey];\n    if (!model) return;\n    model.score += delta;\n    if (tag && model.tags.indexOf(tag) === -1) {\n      model.tags.push(tag);\n    }\n};\n\n  // 1) Content type\n  switch (contentType) {\n    case 'photo_portrait':\n    case 'photo_lifestyle':\n      addScore('imagineart_1_5', 3, 'portrait_lifestyle');  // keep\n      addScore('flux_2_pro', 1, 'portrait_lifestyle');      // was 2\n      addScore('google_imagen_4', 2, 'portrait_lifestyle');\n      break;\n    case 'photo_product':\n      addScore('google_imagen_4', 3, 'product');\n      addScore('imagineart_1_5', 2, 'product');\n      addScore('flux_2_pro', 2, 'product');\n    break;\n    case 'landscape_architecture':\n      addScore('flux_2_pro', 3, 'landscape_architecture');\n      addScore('imagineart_1_5', 2, 'landscape_architecture');\n      addScore('seedream_4_0', 2, 'landscape_architecture');\n    break;\n    case 'graphic_design':\n    case 'poster_thumbnail':\n      addScore('google_imagen_4', 4, 'graphic_design');\n      addScore('ideogram_v3', 4, 'graphic_design');\n      addScore('flux_2_pro', 1, 'graphic_design');\n    break;\n    case 'logo_branding':\n      addScore('ideogram_v3', 5, 'logo_branding');\n      addScore('google_imagen_4', 2, 'logo_branding');\n    break;\n    case 'illustration_vintage':\n    case 'illustration_handdrawn':\n    case 'anime':\n      addScore('seedream_4_0', 3, 'stylized');\n      addScore('flux_2_pro', 2, 'stylized');\n      addScore('imagineart_1_5', 1, 'stylized');\n    break;\n    default:\n    // Default to generic photoreal/lifestyle bias\n      addScore('flux_2_pro', 1, 'generic');\n      addScore('imagineart_1_5', 1, 'generic');\n    break;\n  }\n  \n  // 2) Text requirement\n  if (textRequired) {\n    addScore('google_imagen_4', 5, 'text_critical');\n    addScore('ideogram_v3', 4, 'text_critical');\n    addScore('flux_2_pro', 1, 'text_present');\n    addScore('imagineart_1_5', 1, 'text_present');\n  }\n  \n  // 3) Realism / stock\n  switch (realismLevel) {\n    case 'hyperreal_stock':\n      addScore('imagineart_1_5', 4, 'hyperreal_stock');\n      addScore('google_imagen_4', 3, 'hyperreal_stock');\n      addScore('flux_2_pro', 1, 'hyperreal_stock');   // was 2\n      break;\n    case 'realistic_but_stylized':\n      addScore('flux_2_pro', 3, 'realistic_stylized');\n      addScore('seedream_4_0', 2, 'realistic_stylized');\n    break;\n    case 'stylized_illustration':\n      addScore('seedream_4_0', 3, 'stylized_illustration');\n      addScore('flux_2_pro', 2, 'stylized_illustration');\n    break;\n  }\n  \n  // 4) Complexity\n  if (promptComplexity === 'complex') {\n    addScore('google_imagen_4', 2, 'complex_prompt');\n    addScore('flux_2_pro', 2, 'complex_prompt');\n    addScore('seedream_4_0', 1, 'complex_prompt');\n  }\n  \n  // 5) Soft NSFW bias (bikini, gym, etc.)\n  if (nsfwSoft) {\n  // Slight caution for Imagen; adjust after real tests\n    addScore('google_imagen_4', -1, 'soft_nsfw');\n  }\n  \n  // 6) Cost sensitivity\n  if (costSensitivity === 'avoid_high_cost') {\n    addScore('ideogram_v3', -3, 'cost_sensitive');\n    addScore('google_imagen_4', -1, 'cost_sensitive');\n  }\n\n  // 7) Implicit cost bias (even when cost_sensitivity === 'normal')\n  // Slightly nudge away from very expensive models by default.\n  addScore('flux_2_pro', -0.5, 'cost_bias');         // very expensive\n  addScore('google_imagen_4', -0.2, 'cost_bias');    // also premium\n  // ImagineArt stays unpenalized as cheapest; Seedream mid-range.\n\n  \n  // Convert models object to array\n  const modelArray = Object.values(models);\n  \n  return {\n    json: {\n      ...a,\n      models: modelArray,\n    },\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1952,
+        608
+      ],
+      "id": "e33fad26-2904-4f48-a912-1595fc363203",
+      "name": "Scoring Node"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/ideogram-ai/ideogram-v3-turbo/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"enhance_prompt\" : false,\n      \"magic_prompt_option\" : \"Auto\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        688
+      ],
+      "id": "1e7fb2ec-9950-4e3f-ade0-aefd878485fa",
+      "name": "Generate Ideogram v3",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/google/imagen-4/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"safety_filter_level\" : \"block_only_high\",\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        832
+      ],
+      "id": "8250972e-1e5a-4f05-8354-06377b1f42a7",
+      "name": "Generate Google Imagen 4",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "### Evaluate the Model to pick",
+        "height": 224,
+        "width": 736
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1984,
+        544
+      ],
+      "typeVersion": 1,
+      "id": "4bedb09b-8f9b-433a-9578-3b9b82bd1060",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Master Prompts and Permutation)",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblYlBgyOKPUHmnjr",
+          "mode": "list",
+          "cachedResultName": "Permutation Prompts",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tblYlBgyOKPUHmnjr"
+        },
+        "filterByFormula": "={Status} = \"In progress\"",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3616,
+        192
+      ],
+      "id": "437c9db4-cf7f-4575-ac38-a1f0f837d0c5",
+      "name": "Search records (Master Prompt Permutations)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "=appLcMR5LVuuSMCJS",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "=tbllixa3DRkVsGexs",
+              "type": "string"
+            },
+            {
+              "id": "afe8ef64-6b7a-4133-af47-0f69581c7c82",
+              "name": "Table-Source-Id",
+              "value": "=tblYlBgyOKPUHmnjr",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cb79755b-ecbf-49c4-b187-855d3ab26887",
+              "name": "prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3216,
+        192
+      ],
+      "id": "6031bc96-71c8-4bde-b583-a4417101ddea",
+      "name": "Extract and Set IDs (Master Prompt Permutations)"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appTIPyFzO6qy6jsQ",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Category to Prompt)",
+          "cachedResultUrl": "https://airtable.com/appTIPyFzO6qy6jsQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblFPnTzLvgILXxkB",
+          "mode": "list",
+          "cachedResultName": "Prompt Generations",
+          "cachedResultUrl": "https://airtable.com/appTIPyFzO6qy6jsQ/tblFPnTzLvgILXxkB"
+        },
+        "filterByFormula": "={Status} = \"In progress\"",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3616,
+        848
+      ],
+      "id": "8aa3252e-266d-4c14-a901-dc4823b95030",
+      "name": "Search records (Category-to-Prompt)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models/bytedance/seedream-4.5/predictions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "wait"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"input\": {\n      \"prompt\": {{ JSON.stringify($('Collect IDs').item.json.prompt) }},\n      \"size\" : \"2K\",\n      \"max_images\" : 1,\n      \"aspect_ratio\": {{ JSON.stringify($json.aspectRatio) }},\n      \"enhance_prompt\" : false,\n      \"sequential_image_generation\": \"disabled\",\n      \"output_format\": \"png\"\n    }\n}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -192,
+        512
+      ],
+      "id": "388fbde5-075d-46bc-b311-86d43bf86f8f",
+      "name": "Generate Image Seedream 4.5",
+      "retryOnFail": false,
+      "waitBetweenTries": 1500,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        },
+        "httpBearerAuth": {
+          "id": "44wW78MIRg2ZZvJ1",
+          "name": "Replicate API Token"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbloHf2BMwkeD4QaW",
+          "mode": "list",
+          "cachedResultName": "05_Staging",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbloHf2BMwkeD4QaW"
+        },
+        "filterByFormula": "=AND(OR({Status} = \"In progress\",{Status} = \"Preview\"), {Evaluation} >= 7.5)",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Created At"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -3616,
+        1072
+      ],
+      "id": "5b8a8d16-6d3f-4968-a6ec-a19d89ff1fec",
+      "name": "Search records (Christmas Mayhem)",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "=appDbJpweNuDTjOZC",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "=tbl4vsnpFvPtyn4tD",
+              "type": "string"
+            },
+            {
+              "id": "afe8ef64-6b7a-4133-af47-0f69581c7c82",
+              "name": "Table-Source-Id",
+              "value": "=tbloHf2BMwkeD4QaW",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cb79755b-ecbf-49c4-b187-855d3ab26887",
+              "name": "prompt",
+              "value": "={{ $json['Final Prompt'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3216,
+        1072
+      ],
+      "id": "384b18f6-a3b7-4b83-81a8-d7357cee780c",
+      "name": "Extract and Set IDs (Christmas)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8071284f-d956-4914-919e-5b5cc8440fba",
+              "name": "BaseId",
+              "value": "=appTIPyFzO6qy6jsQ",
+              "type": "string"
+            },
+            {
+              "id": "67c8131a-f011-4082-932f-dc7509823791",
+              "name": "TableId",
+              "value": "=tbl3Q800ZjbDSEKob",
+              "type": "string"
+            },
+            {
+              "id": "afe8ef64-6b7a-4133-af47-0f69581c7c82",
+              "name": "Table-Source-Id",
+              "value": "=tblFPnTzLvgILXxkB",
+              "type": "string"
+            },
+            {
+              "id": "faa0a679-d1a2-41e9-803b-0017d74a63c8",
+              "name": "RecordId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "cb79755b-ecbf-49c4-b187-855d3ab26887",
+              "name": "prompt",
+              "value": "={{ $json.Prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3216,
+        848
+      ],
+      "id": "2a09c414-25e6-4242-adf0-ae2ebe938985",
+      "name": "Extract and Set IDs (Category-to-Prompts)"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=### Instructions:\nYou classify a text-only prompt for an image generation model router.\nRead the user prompt: \"{{ $json.prompt }}\" and analyze it carefully. Then determine the following variables.\n\nInfer the following fields:\ncontent_type: one of [\"photo_portrait\",\"photo_product\",\"photo_lifestyle\",\"landscape_architecture\",\"graphic_design\",\"poster_thumbnail\",\"logo_branding\",\"illustration_vintage\",\"illustration_handdrawn\",\"anime\"]. It MUST fit the style the user prompt describes.\n\ntext_required: boolean. True if the image must contain readable or designed text (logo, title, poster text, label, sign, packaging, magazine cover, thumbnail text, UI text, etc.).\n\nrealism_level: one of [\"hyperreal_stock\",\"realistic_but_stylized\",\"stylized_illustration\"].\n\nnsfw_soft: boolean. True only for light NSFW themes such as bikini, lingerie, partial nudity, boudoir, sensual poses, etc. False otherwise.\n\nprompt_complexity: one of [\"simple\",\"complex\"]. Use \"complex\" when there are multiple clauses, multiple subjects/scenes, or detailed technical instructions.\n\ncost_sensitivity: one of [\"normal\",\"avoid_high_cost\"]. Normally return \"normal\". Only use \"avoid_high_cost\" if the prompt explicitly asks for cheap/low-cost/fast/low-budget generation.\n\nnotes: short natural-language explanation (1–2 short sentences) of how you decided.\n\n### Output rules (VERY IMPORTANT):\nRespond with a SINGLE JSON object.\nDo NOT wrap it in markdown.\nDo NOT include any extra text before or after the JSON.\nAll keys must appear exactly as in the schema.\nAll string values must be valid JSON strings.\nBooleans must be true or false (no quotes).\n\nSchema to follow exactly:\n\n{\n  \"content_type\": \"photo_portrait\",\n  \"text_required\": false,\n  \"realism_level\": \"hyperreal_stock\",\n  \"nsfw_soft\": false,\n  \"prompt_complexity\": \"simple\",\n  \"cost_sensitivity\": \"normal\",\n  \"notes\": \"short explanation here\"\n}\n\nThe user prompt to analyze will be provided as the input."
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2288,
+        608
+      ],
+      "id": "cbf1753b-47bc-4f84-a5f4-4f67b3e8eb3a",
+      "name": "Extract Details from Prompt",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// How many copies you want\nconst X = $input.first().json.numOutputsImagine;  // or get from $json / $node[...] if needed\n\n// Get the single input item\nconst original = $input.item.json;\n\n// Build an array of new items\nconst output = [];\nlet copyIndex = 0;\nfor (let j = 0; j < original.aspectRatios.length; j++) {\n  for (let i = 0; i < X; i++) {\n    output.push({\n      json: {\n        \"aspectRatio\" : original.aspectRatios[j],\n        copyIndex: copyIndex++   // optional: helps distinguish items\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        1008
+      ],
+      "id": "915a3deb-d9f9-43e8-9ccb-080de301ccad",
+      "name": "Duplicate Inputs X-times (ImagineArt)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// How many copies you want\nconst X = $input.first().json.numOutputsHighQuality;  // or get from $json / $node[...] if needed\n\n// Get the single input item\nconst original = $input.item.json;\n\n// Build an array of new items\nconst output = [];\nlet copyIndex = 0;\nfor (let j = 0; j < original.aspectRatios.length; j++) {\n  for (let i = 0; i < X; i++) {\n    output.push({\n      json: {\n        \"aspectRatio\" : original.aspectRatios[j],\n        copyIndex: copyIndex++   // optional: helps distinguish items\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        832
+      ],
+      "id": "2a9ebde4-4ea3-40d7-912e-e8d5ee799bc0",
+      "name": "Duplicate Inputs X-times (HQ)"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54a3e25c-052a-4a92-a987-518de136c425",
+              "name": "aspectRatios",
+              "value": "={{ [\"3:4\", \"16:9\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "5af80ebf-2142-4ecf-8246-c5325429360e",
+              "name": "numOutputsImagine",
+              "value": 6,
+              "type": "number"
+            },
+            {
+              "id": "ed128f59-55f2-46fa-8c0a-df4504cfb262",
+              "name": "numOutputsHighQuality",
+              "value": 4,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1184,
+        912
+      ],
+      "id": "40756d2a-efbb-4fae-8dd1-b041168f3359",
+      "name": "Set Parameters-2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2224,
+        912
+      ],
+      "id": "5e223114-9bd8-4385-9110-f5777ef78a35",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ddfb1e48-2a35-4675-9951-65ef6ff6d481",
+              "name": "modelUsed",
+              "value": "={{ (() => {\n  if($('Collect IDs').item.json.BaseId != 'appDbJpweNuDTjOZC') {\n  switch ($('Max Score Model').item.json.highest_score_model) {\n    case \"flux_2_pro\":\n      return 'Flux 2 Pro';\n    case \"seedream_4_0\":\n      return 'Seedream 4.5';\n    case \"imagineart_1_5\":\n      return 'ImagineArt 1.5';\n    case \"ideogram_v3\":\n      return 'Ideogram v3';\n    case \"google_imagen_4\":\n      return 'Google Imagen 4';\n    default:\n      return 'Default Model';\n  }\n} else {\n  if($('Generate Image ImagineArt 1.5').isExecuted)\n   return 'ImagineArt 1.5';\n  if($('Generate Google Imagen 4').isExecuted || $('Generate an image').isExecuted )\n   return 'Google Imagen 4';\n  return 'Default Model';\n}\n})() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1824,
+        688
+      ],
+      "id": "f4267304-0df7-44b0-b54c-d6bda781fb8c",
+      "name": "Set Model Used"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3df37087-dca3-407d-9d9c-28bb98ac12d6",
+              "leftValue": "={{ $json.BaseId }}",
+              "rightValue": "appDbJpweNuDTjOZC",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2560,
+        624
+      ],
+      "id": "5089e179-3f1f-4788-8ad8-b85558625b7a",
+      "name": "If not Christmas Base"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/imagen-4.0-generate-001",
+          "mode": "list",
+          "cachedResultName": "models/imagen-4.0-generate-001"
+        },
+        "prompt": "={{ $('Collect IDs').item.json.prompt }}",
+        "options": {
+          "sampleCount": 1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -512,
+        1280
+      ],
+      "id": "5f5d2cb4-6a4e-459e-83d6-f9f42eacd21e",
+      "name": "Generate an image",
+      "executeOnce": false,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "8jKKTstv5JFC3xjm",
+          "name": "Google Gemini(PaLM) Api account (n8n Workflow Integration)"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        1280
+      ],
+      "id": "ead33759-4af5-4397-943b-d52e4073aa09",
+      "name": "Placeholder-"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        544
+      ],
+      "id": "b4c98940-58aa-4c6c-91c9-f0c043744242",
+      "name": "Placeholder-2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Upload Image to new Prompt Record": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit (Airtable API Restriction)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Placeholder-8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert JPG to base64": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Flux Schnell": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search records (Christmas Mayhem)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search records (Christmas Mayhem)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Parameters": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Inputs X-times",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records (Idea-to-Prompt Prompt Only)": {
+      "main": [
+        [
+          {
+            "node": "Extract and Set IDs (Text Prompt Only)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a file": {
+      "main": [
+        [
+          {
+            "node": "Create record with FileKey URL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Set File Key": {
+      "main": [
+        [
+          {
+            "node": "Convert binary PNG to JPG (95%)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-4": {
+      "main": [
+        [
+          {
+            "node": "Split to different outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-1": {
+      "main": [
+        [
+          {
+            "node": "Convert binary PNG to JPG (70%) - Resolution 50%",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait a bit (Airtable API Restriction)": {
+      "main": [
+        [
+          {
+            "node": "Update with new Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to new Prompt Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Flux 2 Pro": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "Generate Image ImagineArt 1.5": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Convert binary PNG to JPG (95%)": {
+      "main": [
+        [
+          {
+            "node": "Upload a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert binary PNG to JPG (70%) - Resolution 50%": {
+      "main": [
+        [
+          {
+            "node": "Convert JPG to base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract correct Output URLs": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split to different outputs": {
+      "main": [
+        [
+          {
+            "node": "Extract correct Output URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Inputs X-times": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create record with FileKey URL": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Selection Node": {
+      "main": [
+        [
+          {
+            "node": "Output Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output Node": {
+      "main": [
+        [
+          {
+            "node": "Max Score Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Max Score Model": {
+      "main": [
+        [
+          {
+            "node": "Set Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Flux Schnell",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image Flux 2 Pro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image Seedream 4.5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Ideogram v3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Google Imagen 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image ImagineArt 1.5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Image Flux 2 Pro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Generate Image ImagineArt 1.5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Status": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected because of NSFW",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected because of NSFW": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records (Idea-to-Prompt)": {
+      "main": [
+        [
+          {
+            "node": "Extract and Set IDs (Idea-To-Prompts)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Set IDs (Text Prompt Only)": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect IDs": {
+      "main": [
+        [
+          {
+            "node": "If not Christmas Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Set IDs (Idea-To-Prompts)": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scoring Node": {
+      "main": [
+        [
+          {
+            "node": "Selection Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Ideogram v3": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Google Imagen 4": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records (Master Prompt Permutations)": {
+      "main": [
+        [
+          {
+            "node": "Extract and Set IDs (Master Prompt Permutations)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Set IDs (Master Prompt Permutations)": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records (Category-to-Prompt)": {
+      "main": [
+        [
+          {
+            "node": "Extract and Set IDs (Category-to-Prompts)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Seedream 4.5": {
+      "main": [
+        [
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Search records (Christmas Mayhem)": {
+      "main": [
+        [
+          {
+            "node": "Extract and Set IDs (Christmas)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Set IDs (Category-to-Prompts)": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Set IDs (Christmas)": {
+      "main": [
+        [
+          {
+            "node": "Collect IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Details from Prompt": {
+      "main": [
+        [
+          {
+            "node": "Scoring Node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Inputs X-times (HQ)": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Inputs X-times (ImagineArt)": {
+      "main": [
+        [
+          {
+            "node": "Generate Image ImagineArt 1.5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Parameters-2": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Inputs X-times (HQ)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Duplicate Inputs X-times (ImagineArt)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Set Parameters-2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Model Used": {
+      "main": [
+        [
+          {
+            "node": "Set File Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If not Christmas Base": {
+      "main": [
+        [
+          {
+            "node": "Extract Details from Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Placeholder-2": {
+      "main": [
+        [
+          {
+            "node": "Placeholder-1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Model Used",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "2oJ8sZ9DyPTHjPaZ"
+  },
+  "versionId": "d5a19d53-125a-4163-837a-accb90f7dfb2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "r2cThRmATYEzBwrS",
+  "tags": []
+}

@@ -1,0 +1,836 @@
+{
+  "name": "CLEAN UP | Remove Rejected Candidates from Cloudflare",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -240
+      ],
+      "id": "fda52562-ce2c-468d-97fa-f4d9cf4a26ba",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "bucketName": "ai-stock-assets",
+        "fileKey": "={{ $json['S3 URL'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        528,
+        112
+      ],
+      "id": "de297eda-38ee-4166-837d-1b524956afb7",
+      "name": "Delete a file",
+      "credentials": {
+        "s3": {
+          "id": "tYefO29RMHi032jG",
+          "name": "S3 account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "858ca210-d444-4273-9044-3946418dbd5d",
+              "leftValue": "={{ $json['S3 URL (Final)'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        176
+      ],
+      "id": "ef75fb00-360d-4b63-bc8f-0bf83ecc1533",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4vsnpFvPtyn4tD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl4vsnpFvPtyn4tD"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Search records Christmas').item.json.id }}",
+            "Status": "Check Manual"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "S3 URL",
+              "displayName": "S3 URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt (from Prompt-1)",
+              "displayName": "Prompt (from Prompt-1)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Reject",
+                  "value": "Reject"
+                },
+                {
+                  "name": "Upscale & Publish",
+                  "value": "Upscale & Publish"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                },
+                {
+                  "name": "Deleted",
+                  "value": "Deleted"
+                },
+                {
+                  "name": "Check Manual",
+                  "value": "Check Manual"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Model Used",
+              "displayName": "Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "ImagineArt 1.5",
+                  "value": "ImagineArt 1.5"
+                },
+                {
+                  "name": "Google Imagen 4",
+                  "value": "Google Imagen 4"
+                },
+                {
+                  "name": "Flux 2 Pro",
+                  "value": "Flux 2 Pro"
+                },
+                {
+                  "name": "Seedream 4.5",
+                  "value": "Seedream 4.5"
+                },
+                {
+                  "name": "Ideagram v3",
+                  "value": "Ideagram v3"
+                },
+                {
+                  "name": "Flux Schnell",
+                  "value": "Flux Schnell"
+                },
+                {
+                  "name": "Default Model",
+                  "value": "Default Model"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        752,
+        272
+      ],
+      "id": "6a5bc1f1-3b75-45e6-ac37-5a4b8d9c742e",
+      "name": "Mark Check Manual",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4vsnpFvPtyn4tD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl4vsnpFvPtyn4tD"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Search records Christmas').item.json.id }}",
+            "Status": "Deleted"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "S3 URL",
+              "displayName": "S3 URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt",
+              "displayName": "Prompt",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Prompt (from Prompt-1)",
+              "displayName": "Prompt (from Prompt-1)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Preview Image",
+              "displayName": "Preview Image",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Reject",
+                  "value": "Reject"
+                },
+                {
+                  "name": "Upscale & Publish",
+                  "value": "Upscale & Publish"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                },
+                {
+                  "name": "Deleted",
+                  "value": "Deleted"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Model Used",
+              "displayName": "Model Used",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "ImagineArt 1.5",
+                  "value": "ImagineArt 1.5"
+                },
+                {
+                  "name": "Google Imagen 4",
+                  "value": "Google Imagen 4"
+                },
+                {
+                  "name": "Flux 2 Pro",
+                  "value": "Flux 2 Pro"
+                },
+                {
+                  "name": "Seedream 4.5",
+                  "value": "Seedream 4.5"
+                },
+                {
+                  "name": "Ideagram v3",
+                  "value": "Ideagram v3"
+                },
+                {
+                  "name": "Flux Schnell",
+                  "value": "Flux Schnell"
+                },
+                {
+                  "name": "Default Model",
+                  "value": "Default Model"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "S3 URL (Final)",
+              "displayName": "S3 URL (Final)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        752,
+        64
+      ],
+      "id": "547f7735-8b34-4911-8ad4-b7a7eeadb078",
+      "name": "Mark Delete",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appDbJpweNuDTjOZC",
+          "mode": "list",
+          "cachedResultName": "Christmas Prompting",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl4vsnpFvPtyn4tD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appDbJpweNuDTjOZC/tbl4vsnpFvPtyn4tD"
+        },
+        "filterByFormula": "={Status} = 'Reject'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        -240
+      ],
+      "id": "d12269b0-814f-4e1f-9d7f-98d21a17cafd",
+      "name": "Search records Christmas",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app4vYDqZjDbzSP97",
+          "mode": "list",
+          "cachedResultName": "Prompting Results",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblhDdCvXmlwJ6T8O",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/app4vYDqZjDbzSP97/tblhDdCvXmlwJ6T8O"
+        },
+        "filterByFormula": "={Status} = 'Reject'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        -32
+      ],
+      "id": "04fb221f-4351-40a0-a4a8-ea59bb4bc24f",
+      "name": "Search records Image to Prompt",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appLcMR5LVuuSMCJS",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Master Prompts and Permutation)",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbllixa3DRkVsGexs",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appLcMR5LVuuSMCJS/tbllixa3DRkVsGexs"
+        },
+        "filterByFormula": "={Status} = 'Reject'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "d0ab1099-e92e-46da-b000-68b88a94c32c",
+      "name": "Search records Master Prompt Permutations",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appTIPyFzO6qy6jsQ",
+          "mode": "list",
+          "cachedResultName": "Prompt Engine (Category to Prompt)",
+          "cachedResultUrl": "https://airtable.com/appTIPyFzO6qy6jsQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl3Q800ZjbDSEKob",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appTIPyFzO6qy6jsQ/tbl3Q800ZjbDSEKob"
+        },
+        "filterByFormula": "={Status} = 'Reject'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        384
+      ],
+      "id": "b63b2c5c-60f3-497b-ab3e-3fcfdbadb19d",
+      "name": "Search records Category to Prompt",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appBvVOCZKGXxukZK",
+          "mode": "list",
+          "cachedResultName": "Prompting Results (Text-Only)",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljzZrGWXvnbgqWD",
+          "mode": "list",
+          "cachedResultName": "Prompt Candidates",
+          "cachedResultUrl": "https://airtable.com/appBvVOCZKGXxukZK/tbljzZrGWXvnbgqWD"
+        },
+        "filterByFormula": "={Status} = 'Reject'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -80,
+        608
+      ],
+      "id": "a303f9f1-5a35-4186-938f-f493f7a72fcf",
+      "name": "Search records Prompt Only",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "19NNQCmgydxW9d4h",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "daysInterval": 4
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -560,
+        176
+      ],
+      "id": "20e6b48e-1d69-4716-a5cb-69e441683541",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Search records Christmas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete a file": {
+      "main": [
+        [
+          {
+            "node": "Mark Delete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Check Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Check Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records Christmas": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search records Christmas",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search records Image to Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search records Master Prompt Permutations",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search records Category to Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search records Prompt Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records Image to Prompt": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records Master Prompt Permutations": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records Category to Prompt": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records Prompt Only": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fdf77672-f10b-42ca-a009-0a55664c0238",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "505a8436a801c82187b7f9a327224446880083ecaec2ca55d16aa6090a57e97b"
+  },
+  "id": "tcL2sxqQ6lgMXggo",
+  "tags": []
+}
